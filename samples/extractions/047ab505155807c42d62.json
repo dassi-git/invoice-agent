@@ -1,0 +1,26 @@
+{
+  "supplier_name": "המאפייה של חני",
+  "supplier_vat_id": "034518829",
+  "invoice_number": "0412",
+  "invoice_date": "2026-11-18",
+  "document_type": "קבלה",
+  "line_items": [
+    {
+      "description": "עוגת שמרים גדולה",
+      "quantity": 2.0,
+      "unit_price": 65.0,
+      "total": 130.0
+    },
+    {
+      "description": "מגש עוגיות",
+      "quantity": 1.0,
+      "unit_price": 90.0,
+      "total": 90.0
+    }
+  ],
+  "subtotal": 220.0,
+  "vat_amount": 0.0,
+  "total": 220.0,
+  "currency": "ILS",
+  "category": "ספקים"
+}

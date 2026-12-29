@@ -1,0 +1,26 @@
+{
+  "supplier_name": "מוניות הדרך",
+  "supplier_vat_id": "039451273",
+  "invoice_number": "80525",
+  "invoice_date": "2026-11-10",
+  "document_type": "חשבונית מס/קבלה",
+  "line_items": [
+    {
+      "description": "נסיעה לבנק",
+      "quantity": 3.0,
+      "unit_price": 61.65,
+      "total": 184.95
+    },
+    {
+      "description": "נסיעה לפגישת לקוח",
+      "quantity": 1.0,
+      "unit_price": 78.02,
+      "total": 78.02
+    }
+  ],
+  "subtotal": 262.97,
+  "vat_amount": 47.33,
+  "total": 310.3,
+  "currency": "ILS",
+  "category": "נסיעות"
+}

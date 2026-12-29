@@ -2,26 +2,28 @@
 
 [![tests](https://github.com/dassi-git/invoice-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/dassi-git/invoice-agent/actions/workflows/ci.yml)
 
-An AI agent for an organization's invoices and expenses. It reads invoices and receipts (PDF or photo), extracts the data into a fixed structure, checks the arithmetic and the VAT in code, flags duplicate invoices and unusual amounts, builds a monthly Excel report, and answers questions in Hebrew such as "כמה הוצאנו על תוכנה ברבעון?".
+An AI agent for an organization's invoices and expenses. It reads invoices and receipts (PDF or photo), extracts the data into a fixed structure, checks the arithmetic, the VAT and the supplier's VAT ID in code, flags duplicate invoices and unusual amounts, lets a person approve a flagged invoice with a note, builds a monthly Excel report, and answers questions in Hebrew such as "כמה הוצאנו על תוכנה ברבעון?".
 
-![The invoices tab after a run: all invoices with their status, and the 5 that need review with the reason](docs/screenshot.png)
+**Try it without an API key:** the model's real output for the sample invoices is stored in `samples/extractions/`, so `docker compose up` (or `python app.py`) runs the whole flow on them for free. A key is needed only for new files and for questions.
+
+![The invoices tab after a run: all invoices with their status, and the 6 that need review with the reason](docs/screenshot.png)
 
 ## Results
 
-Measured on 35 dummy invoices against a file of correct answers (`scripts/measure.py`):
+Measured on 36 dummy invoices against a file of correct answers (`scripts/measure.py`):
 
 - 30 regular Hebrew invoices: 25 PDF, 3 clean images, 2 tilted and blurred phone-style photos.
-- 5 harder ones (`scripts/make_hard_samples.py`): a 2-page invoice whose totals are only on page 2, an English invoice in US dollars from a foreign software supplier with no VAT, a receipt from a VAT-exempt small business (עוסק פטור), a poor grey scan (low resolution, noise, a dark edge, heavy JPEG compression), and a dim phone photo taken at an angle.
+- 6 harder ones (`scripts/make_hard_samples.py`): a 2-page invoice whose totals are only on page 2, an English invoice in US dollars from a foreign software supplier with no VAT, a receipt from a VAT-exempt small business (עוסק פטור), a poor grey scan (low resolution, noise, a dark edge, heavy JPEG compression), a dim phone photo taken at an angle, and an invoice whose VAT ID has two digits swapped.
 
 | | |
 |---|---|
-| Fields extracted correctly | **715 / 717 (99.7%)** |
-| The 5 harder invoices | **191 / 191** fields correct |
-| Planted problems caught | **5 / 5** (wrong total, wrong VAT rate, unusual amount, 2 duplicates) |
+| Fields extracted correctly | **733 / 736 (99.6%)** |
+| The 6 harder invoices | **210 / 210** fields correct |
+| Planted problems caught | **6 / 6** (wrong total, wrong VAT rate, unusual amount, 2 duplicates, invalid VAT ID) |
 | False alarms | **0** (the dollar invoice and the exempt receipt are not flagged for "missing" VAT) |
-| Cost | **$1.10** for 35 invoices (about 3¢ each); re-runs cost $0 thanks to the cache |
+| Cost | **$0.52** for 33 invoices with the Batch API (about 1.6¢ each, half the normal price); re-runs cost $0 thanks to the cache |
 
-The 2 misses are both the expense **category** of a computer-repair supplier: the model chose "office" and the answer file says "suppliers". Both are reasonable, so the category list itself is ambiguous there. The prompt was deliberately **not** tuned to fit these 30 invoices: tuning on the test set would make the number look better without making the agent better.
+The 3 misses are all the expense **category** of the same computer-repair supplier: the model chose "office" and the answer file says "suppliers". Both are reasonable, so the category list itself is ambiguous there. The prompt was deliberately **not** tuned to fit these invoices: tuning on the test set would make the number look better without making the agent better. (An earlier run on 35 invoices got 715/717; this supplier's category is where the runs differ.)
 
 All the invoices are computer-generated, including the "scan" and the "photos", which are simulated with image filters. There is one harder invoice of each kind, so they show that each case works, not an accuracy rate for it. Real scans, handwriting and creased paper were not tested and would likely score lower.
 
@@ -37,10 +39,11 @@ PDF / image ──► Claude (vision + structured output) ──► Invoice (Pyd
 ```
 
 1. **Extraction:** each file is sent to Claude as a PDF document or an image. The response is constrained to a Pydantic schema (structured outputs): supplier, VAT ID, invoice number, date, line items, subtotal, VAT, total and an expense category, classified in the same call at no extra cost.
-2. **Checks, in code:** quantity × unit price = line total; sum of lines = subtotal; subtotal × 18% = VAT (the rate is in `config.py`; checked only on shekel tax invoices, not on receipts or foreign-currency invoices); subtotal + VAT = total. An invoice that fails is marked *needs review* with a message that shows the numbers, e.g. `429.86 + VAT 77.37 = 507.23, but the printed total is 607.23`.
+2. **Checks, in code:** quantity × unit price = line total; sum of lines = subtotal; subtotal × 18% = VAT (the rate is in `config.py`; checked only on shekel tax invoices, not on receipts or foreign-currency invoices); subtotal + VAT = total; the supplier's VAT ID passes the Israeli check digit; the date is valid and not in the future. An invoice that fails is marked *needs review* with a message that shows the numbers, e.g. `429.86 + VAT 77.37 = 507.23, but the printed total is 607.23`.
 3. **Across invoices:** same supplier VAT ID and same invoice number = a duplicate. An amount 8 times or more above the supplier's median = unusual.
 4. **Storage:** SQLite, with each problem as its own row.
-5. **Questions in Hebrew** and a **monthly Excel report** (right-to-left, 4 sheets: by category, by supplier, all invoices, needs review).
+5. **A person decides:** a flagged invoice stays *needs review* until someone approves it in the interface with a required note (e.g. "the supplier sent a corrected invoice"). The approval is stored with the exact data that was approved, so if a re-extraction changes the invoice, it goes back to review.
+6. **Questions in Hebrew** and a **monthly Excel report** (right-to-left, 4 sheets: by category, by supplier, all invoices, needs review).
 
 ![The Hebrew question tab: the plan the model chose, and the answer computed in SQL, with shekels and dollars kept apart](docs/screenshot-ask.png)
 
@@ -54,7 +57,15 @@ PDF / image ──► Claude (vision + structured output) ──► Invoice (Pyd
 
 **Rules are tested before money is spent.** The checks run first on the correct-answer file, with no API calls, and must flag exactly the planted problems and nothing else. Only then is the paid extraction run.
 
-**Checked in the browser, not only in tests.** All the tests passed, but a screenshot of the interface showed that in right-to-left mode the table headers did not line up with their columns, the status was shown in English, and 247.8 was missing its last zero. These were fixed and checked again with a new screenshot.
+**A check digit catches misread digits.** An Israeli VAT ID has a check digit, so one wrong digit, or two neighbouring digits swapped, fails a simple calculation. That is exactly the kind of mistake a bad scan or a typo makes, and the model can't notice it, because the number looks normal. The check is code, not a prompt. The sample generator first produced random IDs, and 12 of 13 failed this check, so the samples were fixed before the rule was turned on, to keep the false-alarm count honest.
+
+**Bad model output is retried, not trusted.** If the response doesn't match the schema (`schema_enforcement_failed`, or JSON that Pydantic rejects), it is thrown away and the invoice is sent once more. A refusal is not retried. Either way the failed attempt's cost is still counted, and an invoice that fails twice is listed as failed without stopping the others. These paths are tested with a fake client, so they don't need the API to be tested.
+
+**Month-end volume at half price.** `scripts/extract_batch.py` sends every new invoice through the Message Batches API, which costs 50% less and usually finishes within minutes. Results go into the same cache, so the normal run afterwards reads them for free. If the script stops, running it again resumes the same batch.
+
+**Tests run on the model's real output too.** `scripts/measure.py` stores what the model actually extracted in `samples/extractions/`. A test then runs the whole pipeline on that output with the API blocked, and checks that the rules catch exactly the 6 planted problems and that accuracy stays at 99% or more. So a change to a rule is checked against real model output, including its mistakes, not only against the answer file.
+
+**Checked in the browser, not only in tests.** All the tests passed, but a screenshot of the interface showed that in right-to-left mode the table headers did not line up with their columns, the status was shown in English, and 247.8 was missing its last zero. These were fixed and checked again with a new screenshot. The same check on the approval panel found its list of invoices aligned left-to-right; that was fixed too.
 
 **Currencies are never added together.** Every sum is grouped by currency. The total is in shekels, and a dollar amount is shown next to it, not converted, because there is no exchange rate in the data and a guessed rate would make the total wrong. "How much did we spend on software in December?" returns one row in ₪ and one in USD.
 
@@ -70,6 +81,14 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 To use an API key instead, copy `.env.example` to `.env` and put the key there. `.env` is in `.gitignore`.
 
+With Docker instead:
+
+```bash
+docker compose up --build      # then open http://localhost:7860
+```
+
+The container runs as a non-root user, listens only on localhost, keeps the database in a named volume, and reads the key from `.env` if there is one.
+
 Behind a network filter that adds its own HTTPS certificate (such as NetFree), `truststore` makes Python use the Windows certificate store, so the API connection works.
 
 ## Usage
@@ -77,33 +96,38 @@ Behind a network filter that adds its own HTTPS certificate (such as NetFree), `
 ```bash
 .venv\Scripts\python app.py                                     # web interface
 .venv\Scripts\python scripts\make_samples.py                    # create the 30 dummy invoices + answers
-.venv\Scripts\python scripts\make_hard_samples.py               # add the 5 harder ones (inv_31-35)
+.venv\Scripts\python scripts\make_hard_samples.py               # add the 6 harder ones (inv_31-36)
+.venv\Scripts\python scripts\extract_batch.py                   # extract new files with the Batch API, half price
 .venv\Scripts\python scripts\measure.py                         # full run + accuracy report (reports/measure.md)
 .venv\Scripts\python scripts\ask.py "כמה מע\"מ שילמנו בדצמבר?"   # one question
 .venv\Scripts\python scripts\report.py 2026-11                   # monthly Excel report
 .venv\Scripts\python -m pytest                                  # tests (no API calls)
+.venv\Scripts\python -m ruff check .                             # lint
 ```
 
-The tests also run on GitHub Actions on every push (`.github/workflows/ci.yml`), without an API key.
+GitHub Actions runs on every push (`.github/workflows/ci.yml`), without an API key: lint, the tests, and a Docker build that starts the container and checks that the interface answers.
 
 ## Project layout
 
 ```
 invoice_agent/
   models.py     Invoice schema (Pydantic)
-  extract.py    PDF / image → Invoice with Claude
-  validate.py   arithmetic and VAT checks
+  extract.py    PDF / image → Invoice with Claude (retry on bad output)
+  batch.py      the same with the Message Batches API, half price
+  validate.py   arithmetic, VAT, VAT ID check digit, date
   anomalies.py  duplicates and unusual amounts
-  pipeline.py   cache, cost estimate, full run, SQLite
+  db.py         SQLite, manual approvals
+  pipeline.py   cache, cost estimate, full run
   queries.py    the closed list of six query functions (SQL)
   ask.py        Hebrew question → plan → query
   report.py     monthly Excel report
 app.py          Gradio interface
 config.py       VAT rate, model, average cost per invoice
-samples/        35 dummy invoices + expected.json
-scripts/        sample generators, measurement, command-line tools
-tests/          89 tests, no API calls
+samples/        36 dummy invoices + expected.json + extractions/ (the model's recorded output)
+scripts/        sample generators, batch extraction, measurement, command-line tools
+tests/          111 tests, no API calls
 docs/           screenshots
+Dockerfile, compose.yaml
 ```
 
 ## Data

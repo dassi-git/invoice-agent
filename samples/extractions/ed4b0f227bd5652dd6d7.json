@@ -1,0 +1,158 @@
+{
+  "supplier_name": "המחסן המשרדי בע\"מ",
+  "supplier_vat_id": "516240389",
+  "invoice_number": "88214",
+  "invoice_date": "2026-11-23",
+  "document_type": "חשבונית מס",
+  "line_items": [
+    {
+      "description": "נייר A4, קרטון",
+      "quantity": 3.0,
+      "unit_price": 92.0,
+      "total": 276.0
+    },
+    {
+      "description": "נייר A3, חבילה",
+      "quantity": 1.0,
+      "unit_price": 38.5,
+      "total": 38.5
+    },
+    {
+      "description": "עטים כחולים, מארז 50",
+      "quantity": 2.0,
+      "unit_price": 74.0,
+      "total": 148.0
+    },
+    {
+      "description": "עטים שחורים, מארז 50",
+      "quantity": 1.0,
+      "unit_price": 74.0,
+      "total": 74.0
+    },
+    {
+      "description": "עפרונות, מארז 24",
+      "quantity": 1.0,
+      "unit_price": 22.9,
+      "total": 22.9
+    },
+    {
+      "description": "מחקים, מארז 10",
+      "quantity": 1.0,
+      "unit_price": 12.5,
+      "total": 12.5
+    },
+    {
+      "description": "מחדד שולחני",
+      "quantity": 2.0,
+      "unit_price": 18.0,
+      "total": 36.0
+    },
+    {
+      "description": "מרקרים זוהרים, סט 6",
+      "quantity": 3.0,
+      "unit_price": 21.0,
+      "total": 63.0
+    },
+    {
+      "description": "מרקרים ללוח מחיק, סט 4",
+      "quantity": 2.0,
+      "unit_price": 26.5,
+      "total": 53.0
+    },
+    {
+      "description": "ספוג ללוח מחיק",
+      "quantity": 2.0,
+      "unit_price": 9.9,
+      "total": 19.8
+    },
+    {
+      "description": "קלסרים, מארז 10",
+      "quantity": 2.0,
+      "unit_price": 58.0,
+      "total": 116.0
+    },
+    {
+      "description": "שמרדפים, מארז 100",
+      "quantity": 1.0,
+      "unit_price": 34.0,
+      "total": 34.0
+    },
+    {
+      "description": "חוצצים צבעוניים",
+      "quantity": 4.0,
+      "unit_price": 7.5,
+      "total": 30.0
+    },
+    {
+      "description": "מהדקים, קופסה",
+      "quantity": 3.0,
+      "unit_price": 6.8,
+      "total": 20.4
+    },
+    {
+      "description": "סיכות שדכן, קופסה",
+      "quantity": 4.0,
+      "unit_price": 5.5,
+      "total": 22.0
+    },
+    {
+      "description": "שדכן משרדי",
+      "quantity": 1.0,
+      "unit_price": 42.0,
+      "total": 42.0
+    },
+    {
+      "description": "מספריים",
+      "quantity": 2.0,
+      "unit_price": 16.0,
+      "total": 32.0
+    },
+    {
+      "description": "סרט דביק שקוף",
+      "quantity": 6.0,
+      "unit_price": 4.2,
+      "total": 25.2
+    },
+    {
+      "description": "דבק סטיק",
+      "quantity": 5.0,
+      "unit_price": 5.9,
+      "total": 29.5
+    },
+    {
+      "description": "פתקיות דביקות, מארז 12",
+      "quantity": 2.0,
+      "unit_price": 31.0,
+      "total": 62.0
+    },
+    {
+      "description": "מעטפות לבנות, 100 יח'",
+      "quantity": 1.0,
+      "unit_price": 45.0,
+      "total": 45.0
+    },
+    {
+      "description": "טונר למדפסת",
+      "quantity": 2.0,
+      "unit_price": 318.0,
+      "total": 636.0
+    },
+    {
+      "description": "סוללות AA, מארז 24",
+      "quantity": 1.0,
+      "unit_price": 59.0,
+      "total": 59.0
+    },
+    {
+      "description": "פח אשפה משרדי",
+      "quantity": 2.0,
+      "unit_price": 27.5,
+      "total": 55.0
+    }
+  ],
+  "subtotal": 1951.8,
+  "vat_amount": 351.32,
+  "total": 2303.12,
+  "currency": "ILS",
+  "category": "משרד"
+}

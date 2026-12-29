@@ -1,0 +1,26 @@
+{
+  "supplier_name": "הדפסות אקספרס בע\"מ",
+  "supplier_vat_id": "515249389",
+  "invoice_number": "4471",
+  "invoice_date": "2026-11-09",
+  "document_type": "חשבונית מס",
+  "line_items": [
+    {
+      "description": "הדפסת חוברות, 50 יח'",
+      "quantity": 1.0,
+      "unit_price": 385.0,
+      "total": 385.0
+    },
+    {
+      "description": "כריכה ספירלית",
+      "quantity": 50.0,
+      "unit_price": 3.2,
+      "total": 160.0
+    }
+  ],
+  "subtotal": 545.0,
+  "vat_amount": 98.1,
+  "total": 643.1,
+  "currency": "ILS",
+  "category": "משרד"
+}

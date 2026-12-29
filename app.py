@@ -19,8 +19,9 @@ SAMPLES = ROOT / "samples"
 # אחרת הכותרות והעמודות לא מתיישרות. נבדק בצילום מסך.
 RTL = ("body, .gradio-container { direction: rtl; text-align: right; } "
        ".table-wrap, .table-wrap table, .virtual-table-viewport { direction: rtl !important; } "
-       ".table-wrap th, .table-wrap .body-cell, .table-wrap .body-cell * { text-align: right !important; }")
-STATUS = {"ok": "תקין", "needs_review": "לבדיקה"}
+       ".table-wrap th, .table-wrap .body-cell, .table-wrap .body-cell * { text-align: right !important; } "
+       ".options, .option-list, .option-list li, textarea { direction: rtl !important; text-align: right !important; }")
+STATUS = {"ok": "תקין", "needs_review": "לבדיקה", "approved": "אושר ידנית"}
 
 
 def _cell(v):
@@ -66,14 +67,36 @@ def on_run(files, use_samples):
            f"נשלחו לחילוץ: {res.api_calls} קבצים, עלות בפועל: {res.cost_usd:.2f} דולר.")
     if res.errors:
         msg += "\nנכשלו: " + "; ".join(f"{k}: {v}" for k, v in res.errors.items())
-    return msg, _rows(list_invoices(con)), _rows(list_issues(con))
+    return (msg, _rows(list_invoices(con)), _rows(list_issues(con)),
+            gr.update(choices=_pending(con), value=None))
+
+
+def _pending(con) -> list[tuple[str, str]]:
+    return [(label, file) for file, label in db.pending(con)]
+
+
+def on_load():
+    con = db.connect(DB_PATH)
+    return _rows(list_invoices(con)), _rows(list_issues(con)), gr.update(choices=_pending(con), value=None)
+
+
+def on_approve(file, note):
+    if not file:
+        raise gr.Error("בחרי חשבונית מהרשימה")
+    con = db.connect(DB_PATH)
+    try:
+        db.approve(con, file, note)
+    except ValueError as e:
+        raise gr.Error(str(e)) from None
+    return (f"החשבונית {file} אושרה, וההערה נשמרה.", _rows(list_invoices(con)), _rows(list_issues(con)),
+            gr.update(choices=_pending(con), value=None), "")
 
 
 def on_report(month):
     try:
         path = monthly_report(db.connect(DB_PATH), month.strip(), ROOT / "reports")
     except ValueError:
-        raise gr.Error("חודש בפורמט YYYY-MM, למשל 2026-11")
+        raise gr.Error("חודש בפורמט YYYY-MM, למשל 2026-11") from None
     return str(path)
 
 
@@ -99,8 +122,16 @@ with gr.Blocks(title="סוכן חשבוניות") as demo:
         status = gr.Textbox(label="מצב", lines=2)
         invoices = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "קטגוריה", "סכום", "מטבע", "סטטוס"], label="כל החשבוניות")
         issues = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "הבעיה"], label="לבדיקה")
+        with gr.Accordion("אישור ידני: אחרי שבדקת חשבונית שסומנה ומצאת שהיא בסדר", open=False):
+            with gr.Row():
+                to_review = gr.Dropdown(label="חשבונית", choices=_pending(db.connect(DB_PATH)), scale=2)
+                note = gr.Textbox(label="למה היא בסדר (חובה)", placeholder="למשל: הספק שלח חשבונית מתקנת", scale=3)
+            approve_btn = gr.Button("אישור")
         est_btn.click(on_estimate, [files, use_samples], status)
-        run_btn.click(on_run, [files, use_samples], [status, invoices, issues])
+        run_btn.click(on_run, [files, use_samples], [status, invoices, issues, to_review])
+        approve_btn.click(on_approve, [to_review, note], [status, invoices, issues, to_review, note])
+        # בפתיחת הדף מציגים את מה שכבר במסד, בלי לחכות להרצה
+        demo.load(on_load, None, [invoices, issues, to_review])
     with gr.Tab("דוח חודשי"):
         month = gr.Textbox(label="חודש (YYYY-MM)", value="2026-11")
         report_btn = gr.Button("הפקת דוח Excel", variant="primary")

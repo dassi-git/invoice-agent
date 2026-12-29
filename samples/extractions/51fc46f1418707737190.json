@@ -1,0 +1,20 @@
+{
+  "supplier_name": "קשר תקשורת בע\"מ",
+  "supplier_vat_id": "512954363",
+  "invoice_number": "32378",
+  "invoice_date": "2026-11-05",
+  "document_type": "חשבונית מס",
+  "line_items": [
+    {
+      "description": "קו טלפון נוסף",
+      "quantity": 2.0,
+      "unit_price": 45.64,
+      "total": 91.28
+    }
+  ],
+  "subtotal": 91.28,
+  "vat_amount": 16.43,
+  "total": 107.71,
+  "currency": "ILS",
+  "category": "תוכנה"
+}

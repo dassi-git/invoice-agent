@@ -1,0 +1,26 @@
+{
+  "supplier_name": "קפה ומאפה השכונה",
+  "supplier_vat_id": "036912459",
+  "invoice_number": "65852",
+  "invoice_date": "2026-11-22",
+  "document_type": "חשבונית מס",
+  "line_items": [
+    {
+      "description": "מגש מאפים",
+      "quantity": 2.0,
+      "unit_price": 231.17,
+      "total": 462.34
+    },
+    {
+      "description": "כיבוד לישיבה",
+      "quantity": 1.0,
+      "unit_price": 183.39,
+      "total": 183.39
+    }
+  ],
+  "subtotal": 645.73,
+  "vat_amount": 116.23,
+  "total": 761.96,
+  "currency": "ILS",
+  "category": "ספקים"
+}

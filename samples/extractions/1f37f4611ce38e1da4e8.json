@@ -1,0 +1,32 @@
+{
+  "supplier_name": "טכנו שירות מחשבים",
+  "supplier_vat_id": "037745122",
+  "invoice_number": "81403",
+  "invoice_date": "2026-12-27",
+  "document_type": "חשבונית מס",
+  "line_items": [
+    {
+      "description": "החלפת מקלדת",
+      "quantity": 1.0,
+      "unit_price": 222.08,
+      "total": 222.08
+    },
+    {
+      "description": "שעת טכנאי",
+      "quantity": 1.0,
+      "unit_price": 234.77,
+      "total": 234.77
+    },
+    {
+      "description": "תיקון מחשב נייד",
+      "quantity": 1.0,
+      "unit_price": 318.17,
+      "total": 318.17
+    }
+  ],
+  "subtotal": 775.02,
+  "vat_amount": 139.5,
+  "total": 914.52,
+  "currency": "ILS",
+  "category": "משרד"
+}

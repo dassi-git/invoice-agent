@@ -1,5 +1,4 @@
 """שאילתות ודוח על מסד שנבנה מהתשובות הנכונות, בלי API."""
-import json
 import sqlite3
 from pathlib import Path
 
@@ -48,8 +47,9 @@ def test_supplier_partial_name(con):
 
 
 def test_issues_listed(con):
-    assert len(run_query(con, "list_issues").rows) == 5
-    assert len(run_query(con, "list_invoices", status="needs_review").rows) == 5
+    planted = sum(1 for e in EXPECTED if e["_planted_issue"])
+    assert len(run_query(con, "list_issues").rows) == planted
+    assert len(run_query(con, "list_invoices", status="needs_review").rows) == planted
 
 
 def test_vat_total(con):
@@ -99,3 +99,23 @@ def test_cache_key_follows_content(tmp_path):
     assert cache_path(a) == cache_path(b)          # אותו תוכן, שם אחר: אותו מטמון
     a.write_bytes(b"two")
     assert cache_path(a) != cache_path(b)          # אותו שם, תוכן אחר: מטמון חדש
+
+
+def test_manual_approval_survives_rerun_but_not_changed_data(con):
+    planted = sum(1 for e in EXPECTED if e["_planted_issue"])
+    file, label = db.pending(con)[0]
+    with pytest.raises(ValueError):
+        db.approve(con, file, "  ")                     # בלי הערה אי אפשר לאשר
+    db.approve(con, file, "הספק שלח חשבונית מתקנת")
+    assert file not in [f for f, _ in db.pending(con)]
+    assert len(run_query(con, "list_issues").rows) == planted - 1
+    assert len(run_query(con, "list_invoices", status="approved").rows) == 1
+
+    invoices = {e["file"]: to_invoice(e) for e in EXPECTED}
+    issues = analyze(invoices)
+    db.save(con, file, invoices[file], issues[file])    # אותה חשבונית שוב: האישור נשאר
+    assert con.execute("SELECT status FROM invoices WHERE file=?", (file,)).fetchone()[0] == "approved"
+
+    changed = invoices[file].model_copy(update={"total": invoices[file].total + 1})
+    db.save(con, file, changed, issues[file])           # הנתונים השתנו: חוזרת לבדיקה
+    assert con.execute("SELECT status FROM invoices WHERE file=?", (file,)).fetchone()[0] == "needs_review"

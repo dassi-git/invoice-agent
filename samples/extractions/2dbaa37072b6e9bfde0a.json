@@ -1,0 +1,20 @@
+{
+  "supplier_name": "דפוס הצבע בע\"מ",
+  "supplier_vat_id": "516018272",
+  "invoice_number": "99495",
+  "invoice_date": "2026-11-10",
+  "document_type": "חשבונית מס/קבלה",
+  "line_items": [
+    {
+      "description": "כרטיסי ביקור, 500 יח'",
+      "quantity": 3.0,
+      "unit_price": 278.66,
+      "total": 835.98
+    }
+  ],
+  "subtotal": 835.98,
+  "vat_amount": 150.48,
+  "total": 986.46,
+  "currency": "ILS",
+  "category": "משרד"
+}

@@ -1,0 +1,20 @@
+{
+  "supplier_name": "ענן נתונים פתרונות תוכנה בע\"מ",
+  "supplier_vat_id": "515602340",
+  "invoice_number": "85272",
+  "invoice_date": "2026-11-25",
+  "document_type": "חשבונית מס/קבלה",
+  "line_items": [
+    {
+      "description": "מנוי חודשי למערכת הנהלת חשבונות",
+      "quantity": 1.0,
+      "unit_price": 464.81,
+      "total": 464.81
+    }
+  ],
+  "subtotal": 464.81,
+  "vat_amount": 79.02,
+  "total": 543.83,
+  "currency": "ILS",
+  "category": "תוכנה"
+}

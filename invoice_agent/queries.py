@@ -99,8 +99,9 @@ def list_invoices(con, start=None, end=None, category=None, supplier=None, statu
 
 
 def list_issues(con, start=None, end=None, **_) -> Table:
-    w, a = _where(start, end)
-    w = w.replace("invoice_date", "i.invoice_date")
+    """רק מה שעוד מחכה לבדיקה. חשבונית שאושרה ידנית כבר לא ברשימה (האישור וההערה נשמרים במסד)."""
+    w, a = _where(start, end, status="needs_review")
+    w = w.replace("invoice_date", "i.invoice_date").replace("status", "i.status")
     rows = con.execute(f"SELECT i.invoice_date, i.supplier_name, i.invoice_number, s.message "
                        f"FROM issues s JOIN invoices i USING(file){w} ORDER BY i.invoice_date", a).fetchall()
     return Table("חשבוניות שדורשות בדיקה", ["תאריך", "ספק", "מספר", "הבעיה"], rows)

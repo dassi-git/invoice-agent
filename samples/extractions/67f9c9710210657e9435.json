@@ -1,0 +1,20 @@
+{
+  "supplier_name": "ענן נתונים פתרונות תוכנה בע\"מ",
+  "supplier_vat_id": "515602340",
+  "invoice_number": "15853",
+  "invoice_date": "2026-12-25",
+  "document_type": "חשבונית מס/קבלה",
+  "line_items": [
+    {
+      "description": "מנוי חודשי למערכת הנהלת חשבונות",
+      "quantity": 1.0,
+      "unit_price": 415.87,
+      "total": 415.87
+    }
+  ],
+  "subtotal": 415.87,
+  "vat_amount": 74.86,
+  "total": 490.73,
+  "currency": "ILS",
+  "category": "תוכנה"
+}

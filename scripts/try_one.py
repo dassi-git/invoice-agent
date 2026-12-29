@@ -24,7 +24,8 @@ def compare(got: dict, want: dict) -> list[tuple[str, object, object, bool]]:
     rows = [(f, got[f], want[f], same(got[f], want[f])) for f in FIELDS]
     rows.append(("line_items (count)", len(got["line_items"]), len(want["line_items"]),
                  len(got["line_items"]) == len(want["line_items"])))
-    for i, (g, w) in enumerate(zip(got["line_items"], want["line_items"]), 1):
+    # אם מספר השורות שונה, משווים רק את המשותפות (ההפרש כבר נספר בשורה הקודמת)
+    for i, (g, w) in enumerate(zip(got["line_items"], want["line_items"], strict=False), 1):
         for f in ("description", "quantity", "unit_price", "total"):
             rows.append((f"line {i}.{f}", g[f], w[f], same(g[f], w[f])))
     return rows

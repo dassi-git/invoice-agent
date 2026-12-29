@@ -1,0 +1,20 @@
+{
+  "supplier_name": "אופיס פלוס בע\"מ",
+  "supplier_vat_id": "514238765",
+  "invoice_number": "58345",
+  "invoice_date": "2026-12-12",
+  "document_type": "חשבונית מס/קבלה",
+  "line_items": [
+    {
+      "description": "קלסרים, מארז 10",
+      "quantity": 3.0,
+      "unit_price": 57.71,
+      "total": 173.13
+    }
+  ],
+  "subtotal": 173.13,
+  "vat_amount": 31.16,
+  "total": 204.29,
+  "currency": "ILS",
+  "category": "משרד"
+}

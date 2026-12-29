@@ -1,18 +1,20 @@
 """התהליך המלא: חילוץ (עם שמירה במטמון), בדיקת חשבון, חריגות ושמירה במסד."""
 import hashlib
-import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import db
 from .anomalies import find_duplicates, find_outliers
-from .extract import extract
+from .extract import ExtractionError, extract
 from .models import Invoice
-from .validate import Issue, check_math
+from .validate import Issue, check_fields, check_math
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "extractions"
+# התשובות האמיתיות של המודל על חשבוניות הדמה, שמורות בגיט: כך אפשר להריץ את כל
+# התהליך בלי מפתח ובלי עלות, וה-CI בודק את הכללים מול פלט אמיתי ולא רק מול התשובות הנכונות.
+SAMPLE_CACHE = ROOT / "samples" / "extractions"
 DB_PATH = ROOT / "data" / "invoices.db"
 
 
@@ -31,14 +33,19 @@ def cache_path(path: Path) -> Path:
     return CACHE / f"{digest}.json"
 
 
+def find_cached(path: Path) -> Path | None:
+    name = cache_path(path).name
+    return next((d / name for d in (CACHE, SAMPLE_CACHE) if (d / name).exists()), None)
+
+
 def _extract_cached(path: Path) -> tuple[Invoice, float, bool]:
     """מחזיר (חשבונית, עלות, האם נקרא ה-API). חשבונית שכבר חולצה לא נשלחת שוב."""
-    cached = cache_path(path)
-    if cached.exists():
+    cached = find_cached(path)
+    if cached:
         return Invoice.model_validate_json(cached.read_text(encoding="utf-8")), 0.0, False
     result = extract(path)
     CACHE.mkdir(parents=True, exist_ok=True)
-    cached.write_text(result.invoice.model_dump_json(indent=2), encoding="utf-8")
+    cache_path(path).write_text(result.invoice.model_dump_json(indent=2), encoding="utf-8")
     return result.invoice, result.cost_usd, True
 
 
@@ -47,12 +54,12 @@ def estimate(files: list[Path]) -> tuple[int, float]:
     import sys
     sys.path.insert(0, str(ROOT))
     from config import AVG_COST_PER_INVOICE
-    new = [f for f in files if not cache_path(f).exists()]
+    new = [f for f in files if not find_cached(f)]
     return len(new), round(len(new) * AVG_COST_PER_INVOICE, 2)
 
 
 def analyze(invoices: dict[str, Invoice]) -> dict[str, list[Issue]]:
-    issues = {name: check_math(inv) for name, inv in invoices.items()}
+    issues = {name: check_fields(inv) + check_math(inv) for name, inv in invoices.items()}
     for found in (find_duplicates(invoices), find_outliers(invoices)):
         for name, extra in found.items():
             issues[name].extend(extra)
@@ -69,6 +76,8 @@ def run(files: list[Path], workers: int = 4, db_path: Path = DB_PATH) -> RunResu
             inv, cost, called = fut.result()
         except Exception as e:  # חשבונית שנכשלה מסומנת, ולא עוצרת את השאר
             res.errors[name] = str(e)
+            if isinstance(e, ExtractionError):
+                res.cost_usd += e.cost_usd
             continue
         res.invoices[name] = inv
         res.cost_usd += cost

@@ -1,0 +1,32 @@
+{
+  "supplier_name": "אופיס פלוס בע\"מ",
+  "supplier_vat_id": "514238765",
+  "invoice_number": "27740",
+  "invoice_date": "2026-10-26",
+  "document_type": "חשבונית מס/קבלה",
+  "line_items": [
+    {
+      "description": "נייר A4, קרטון",
+      "quantity": 3.0,
+      "unit_price": 102.14,
+      "total": 306.42
+    },
+    {
+      "description": "טונר למדפסת",
+      "quantity": 3.0,
+      "unit_price": 306.6,
+      "total": 919.8
+    },
+    {
+      "description": "קלסרים, מארז 10",
+      "quantity": 2.0,
+      "unit_price": 62.02,
+      "total": 124.04
+    }
+  ],
+  "subtotal": 1350.26,
+  "vat_amount": 243.05,
+  "total": 1593.31,
+  "currency": "ILS",
+  "category": "משרד"
+}

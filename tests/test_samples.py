@@ -16,7 +16,7 @@ EXPECTED = json.loads((ROOT / "samples/expected.json").read_text(encoding="utf-8
 
 
 def test_all_invoices_and_files_exist():
-    assert len(EXPECTED) == 35  # 30 רגילות + 5 קשות (make_hard_samples.py)
+    assert len(EXPECTED) == 36  # 30 רגילות + 6 קשות (make_hard_samples.py)
     for e in EXPECTED:
         assert (ROOT / "samples" / e["file"]).exists(), e["file"]
 
@@ -52,7 +52,8 @@ def test_planted_issues():
 
 def test_hard_samples():
     kinds = {e["_file_kind"]: e for e in EXPECTED[30:]}
-    assert set(kinds) == {"pdf_2_pages", "pdf_english_usd", "pdf_receipt_exempt", "bad_scan", "dim_photo"}
+    assert set(kinds) == {"pdf_2_pages", "pdf_english_usd", "pdf_receipt_exempt", "bad_scan", "dim_photo",
+                          "pdf_invalid_vat_id"}
     assert len(pypdfium2.PdfDocument(str(ROOT / "samples" / kinds["pdf_2_pages"]["file"]))) == 2
     assert kinds["pdf_english_usd"]["currency"] == "USD" and kinds["pdf_english_usd"]["vat_amount"] == 0
     assert kinds["pdf_receipt_exempt"]["document_type"] == "קבלה"
@@ -72,3 +73,9 @@ def test_file_blocks():
 def test_schema_builds():
     schema = Invoice.model_json_schema()
     assert "supplier_name" in schema["required"]
+
+
+def test_vat_ids_are_valid_except_the_planted_one():
+    from invoice_agent.validate import valid_israeli_id
+    bad = {e["file"] for e in EXPECTED if e["currency"] == "ILS" and not valid_israeli_id(e["supplier_vat_id"])}
+    assert bad == {e["file"] for e in EXPECTED if e["_planted_issue"] == "invalid_vat_id"}

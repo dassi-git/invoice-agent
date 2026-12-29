@@ -1,6 +1,7 @@
 """בדיקת החשבון בחשבונית אחת. קוד בלבד, בלי מודל: כאן אין מקום לניחוש."""
 import sys
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -13,12 +14,44 @@ TOLERANCE = 0.01  # אגורה אחת, בגלל עיגול
 
 @dataclass
 class Issue:
-    code: str      # math_mismatch / wrong_vat_rate / duplicate / amount_outlier
+    code: str      # math_mismatch / wrong_vat_rate / invalid_vat_id / bad_date / duplicate / amount_outlier
     message: str   # הסבר בעברית למי שבודקת
 
 
 def _close(a: float, b: float, tol: float = TOLERANCE) -> bool:
     return abs(a - b) <= tol + 1e-9
+
+
+def valid_israeli_id(number: str) -> bool:
+    """ספרת ביקורת של מספר עוסק / ח.פ / ת.ז (9 ספרות): כל ספרה במקום זוגי מוכפלת ב-2,
+    סכום הספרות של התוצאות מתחלק ב-10. תופס ספרה אחת שגויה ורוב ההחלפות של ספרות סמוכות,
+    כלומר בדיוק את הטעויות של סריקה או הקלדה."""
+    digits = number.strip().zfill(9)
+    if len(digits) != 9 or not digits.isdigit():
+        return False
+    total = 0
+    for i, ch in enumerate(digits):
+        d = int(ch) * (2 if i % 2 else 1)
+        total += d - 9 if d > 9 else d
+    return total % 10 == 0
+
+
+def check_fields(inv: Invoice, today: date | None = None) -> list[Issue]:
+    """שדות שאפשר לבדוק בלי חשבון: מספר עוסק ותאריך."""
+    issues = []
+    # לספק מחו"ל (מטבע זר) אין מספר עוסק ישראלי, ולכן הבדיקה רק בשקלים
+    if inv.currency.upper() == "ILS" and not valid_israeli_id(inv.supplier_vat_id):
+        issues.append(Issue("invalid_vat_id",
+                            f"מספר העוסק {inv.supplier_vat_id} לא עובר בדיקת ספרת ביקורת: "
+                            f"כנראה ספרה שגויה במסמך או בקריאה"))
+    try:
+        when = date.fromisoformat(inv.invoice_date)
+    except ValueError:
+        issues.append(Issue("bad_date", f"תאריך לא תקין: {inv.invoice_date}"))
+    else:
+        if when > (today or date.today()):
+            issues.append(Issue("bad_date", f"תאריך עתידי: {when:%d/%m/%Y}"))
+    return issues
 
 
 def check_math(inv: Invoice) -> list[Issue]:

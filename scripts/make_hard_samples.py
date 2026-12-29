@@ -1,10 +1,12 @@
-"""מוסיף 5 חשבוניות קשות יותר לסט הדמה (inv_31 עד inv_35), בלי לגעת ב-30 הקיימות.
+"""מוסיף 6 חשבוניות קשות יותר לסט הדמה (inv_31 עד inv_36), בלי לגעת ב-30 הקיימות.
 
 1. חשבונית של שני עמודים: 24 שורות, והסכומים רק בעמוד השני.
 2. חשבונית באנגלית, בדולרים, מספק תוכנה מחו"ל, בלי מע"מ.
 3. קבלה מעוסק פטור: אין מע"מ, ויש רק "סה"כ לתשלום".
 4. סריקה גרועה: רזולוציה נמוכה, אפור, רעש, צל בצד ודחיסת JPEG חזקה.
 5. צילום חשוך בזווית, עם עיוות פרספקטיבה.
+6. מספר עוסק עם ספרת ביקורת שגויה (שתי ספרות הוחלפו): החשבונית תקינה
+   בכל השאר, ורק בדיקת ספרת הביקורת אמורה לתפוס אותה.
 
 כל הספקים בדויים, וכל אחד מופיע פעם אחת, כדי שכלל הסכום החריג לא יופעל עליהם.
 הקבצים נוצרים זהים בכל הרצה (invariant ב-PDF וזרע קבוע לרעש), כך שהמטמון לא מתבטל.
@@ -49,7 +51,7 @@ def invoice(name, vat_id, number, day, doc_type, category, items, currency="ILS"
 # ---------- 1. שני עמודים ----------
 
 MULTI = invoice(
-    "המחסן המשרדי בע\"מ", "516240387", "88214", "2026-11-23", "חשבונית מס", "משרד",
+    "המחסן המשרדי בע\"מ", "516240389", "88214", "2026-11-23", "חשבונית מס", "משרד",
     [("נייר A4, קרטון", 3, 92.0), ("נייר A3, חבילה", 1, 38.5), ("עטים כחולים, מארז 50", 2, 74.0),
      ("עטים שחורים, מארז 50", 1, 74.0), ("עפרונות, מארז 24", 1, 22.9), ("מחקים, מארז 10", 1, 12.5),
      ("מחדד שולחני", 2, 18.0), ("מרקרים זוהרים, סט 6", 3, 21.0), ("מרקרים ללוח מחיק, סט 4", 2, 26.5),
@@ -81,7 +83,7 @@ def draw_multipage(inv: dict, path: Path) -> None:
         c.drawRightString(right, h - 140, heb(f"תאריך: {d}/{m}/{y}"))
         top = h - 185
         c.setFont("ArialBd", 11)
-        for x, t in zip(cols, ["תיאור", "כמות", "מחיר ליח'", "סה\"כ"]):
+        for x, t in zip(cols, ["תיאור", "כמות", "מחיר ליח'", "סה\"כ"], strict=True):
             c.drawRightString(x, top, heb(t))
         c.line(50, top - 6, right, top - 6)
         c.setFont("Arial", 11)
@@ -143,7 +145,7 @@ def draw_english(inv: dict, path: Path) -> None:
     top = h - 200
     c.setFont("Helvetica-Bold", 10)
     c.drawString(cols[0], top, "Description")
-    for x, t in zip(cols[1:], ["Qty", "Unit price", "Amount"]):
+    for x, t in zip(cols[1:], ["Qty", "Unit price", "Amount"], strict=True):
         c.drawRightString(x, top, t)
     c.line(left, top - 6, right, top - 6)
     c.setFont("Helvetica", 10)
@@ -208,14 +210,24 @@ def draw_receipt(inv: dict, path: Path) -> None:
 # ---------- 4 + 5. חשבוניות רגילות, אבל בתמונה גרועה ----------
 
 SCAN = invoice(
-    "כלי כתיבה המרכז בע\"מ", "515873904", "30517", "2026-10-14", "חשבונית מס", "משרד",
+    "כלי כתיבה המרכז בע\"מ", "515873909", "30517", "2026-10-14", "חשבונית מס", "משרד",
     [("עטים כחולים, מארז 50", 1, 75.0), ("מחברות A4, 10 יח'", 2, 48.0), ("מרקרים, סט 12", 1, 39.0)],
 )
 
 DIM = invoice(
-    "מוניות העיר הלבנה", "038264915", "7741", "2026-12-08", "חשבונית מס/קבלה", "נסיעות",
+    "מוניות העיר הלבנה", "038264917", "7741", "2026-12-08", "חשבונית מס/קבלה", "נסיעות",
     [("נסיעה לכנס בתל אביב", 1, 210.0), ("המתנה, חצי שעה", 1, 40.0)],
 )
+
+
+# ---------- 6. ספרת ביקורת שגויה ----------
+
+# המספר הנכון 515429389; כאן הוחלפו שתי ספרות סמוכות (42 -> 24), טעות הקלדה נפוצה.
+BAD_ID = invoice(
+    "הדפסות אקספרס בע\"מ", "515249389", "4471", "2026-11-09", "חשבונית מס", "משרד",
+    [("הדפסת חוברות, 50 יח'", 1, 385.0), ("כריכה ספירלית", 50, 3.2)],
+)
+BAD_ID["_planted_issue"] = "invalid_vat_id"
 
 
 def render(pdf: Path, scale: float) -> Image.Image:
@@ -266,7 +278,7 @@ def main() -> None:
             old.unlink()
 
     plan = [(MULTI, "pdf_2_pages"), (ENGLISH, "pdf_english_usd"), (RECEIPT, "pdf_receipt_exempt"),
-            (SCAN, "bad_scan"), (DIM, "dim_photo")]
+            (SCAN, "bad_scan"), (DIM, "dim_photo"), (BAD_ID, "pdf_invalid_vat_id")]
     for i, (inv, kind) in enumerate(plan, start=FIRST):
         base = OUT / f"inv_{i:02d}"
         pdf = base.with_suffix(".pdf")
@@ -276,6 +288,8 @@ def main() -> None:
             draw_english(inv, pdf)
         elif kind == "pdf_receipt_exempt":
             draw_receipt(inv, pdf)
+        elif kind == "pdf_invalid_vat_id":
+            draw_pdf(inv, pdf)
         else:
             draw_pdf(inv, pdf)
             jpg = base.with_suffix(".jpg")

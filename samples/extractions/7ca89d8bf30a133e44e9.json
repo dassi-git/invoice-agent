@@ -1,0 +1,20 @@
+{
+  "supplier_name": "טכנו שירות מחשבים",
+  "supplier_vat_id": "037745122",
+  "invoice_number": "25992",
+  "invoice_date": "2026-12-21",
+  "document_type": "חשבונית מס/קבלה",
+  "line_items": [
+    {
+      "description": "החלפת מקלדת",
+      "quantity": 1.0,
+      "unit_price": 235.38,
+      "total": 235.38
+    }
+  ],
+  "subtotal": 235.38,
+  "vat_amount": 42.37,
+  "total": 277.75,
+  "currency": "ILS",
+  "category": "משרד"
+}

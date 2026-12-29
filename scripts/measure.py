@@ -6,20 +6,36 @@
 הרצה:  .venv/Scripts/python scripts/measure.py
 """
 import json
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from invoice_agent.pipeline import run  # noqa: E402
+from invoice_agent.pipeline import SAMPLE_CACHE, cache_path, find_cached, run  # noqa: E402
 from scripts.try_one import compare  # noqa: E402
+
+
+def record(files: list[Path]) -> None:
+    """שומר ב-samples/extractions את פלט המודל שנמדד, כדי שה-CI יבדוק אותו (tests/test_recorded.py)."""
+    SAMPLE_CACHE.mkdir(exist_ok=True)
+    keep = set()
+    for f in files:
+        src, dst = find_cached(f), SAMPLE_CACHE / cache_path(f).name
+        if src and src != dst:
+            shutil.copy(src, dst)
+        keep.add(dst.name)
+    for old in SAMPLE_CACHE.glob("*.json"):
+        if old.name not in keep:  # חשבונית דמה שכבר לא קיימת
+            old.unlink()
 
 
 def main() -> None:
     expected = {e["file"]: e for e in json.loads((ROOT / "samples/expected.json").read_text(encoding="utf-8"))}
     files = [ROOT / "samples" / name for name in expected]
     res = run(files)
+    record(files)
 
     total = correct = 0
     wrong: list[str] = []

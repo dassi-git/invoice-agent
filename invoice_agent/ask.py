@@ -25,7 +25,7 @@ class QueryPlan(BaseModel):
     end_date: str | None = Field(description="סוף הטווח YYYY-MM-DD, כולל")
     category: Category | None
     supplier: str | None = Field(description="שם ספק בדיוק כפי שמופיע ברשימת הספקים, או null")
-    status: Literal["ok", "needs_review"] | None
+    status: Literal["ok", "needs_review", "approved"] | None
     n: int | None = Field(description="כמה תוצאות להחזיר, רק בשאלות כמו 'שלושת הספקים היקרים'")
     understood_as: str = Field(description="משפט קצר בעברית: איך הבנת את השאלה")
 

@@ -1,0 +1,17 @@
+# הרצה:  docker compose up --build   ואז http://localhost:7860
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:7860:7860"   # רק מהמחשב הזה, לא מהרשת
+    env_file:
+      - path: .env               # ANTHROPIC_API_KEY; אם אין קובץ, עובדים רק על חשבוניות הדמה
+        required: false
+    volumes:
+      - invoice-data:/app/data       # המסד והמטמון נשמרים גם אחרי שהקונטיינר נמחק
+      - invoice-reports:/app/reports
+    restart: unless-stopped
+
+volumes:
+  invoice-data:
+  invoice-reports:

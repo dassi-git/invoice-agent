@@ -1,0 +1,32 @@
+{
+  "supplier_name": "Tallowbrook Software Inc.",
+  "supplier_vat_id": "08415527",
+  "invoice_number": "TB-2026-1187",
+  "invoice_date": "2026-12-03",
+  "document_type": "אחר",
+  "line_items": [
+    {
+      "description": "Team plan subscription - December 2026 (per seat)",
+      "quantity": 5.0,
+      "unit_price": 24.0,
+      "total": 120.0
+    },
+    {
+      "description": "Additional storage, 100 GB",
+      "quantity": 1.0,
+      "unit_price": 10.0,
+      "total": 10.0
+    },
+    {
+      "description": "Priority support add-on",
+      "quantity": 1.0,
+      "unit_price": 15.0,
+      "total": 15.0
+    }
+  ],
+  "subtotal": 145.0,
+  "vat_amount": 0.0,
+  "total": 145.0,
+  "currency": "USD",
+  "category": "תוכנה"
+}

@@ -1,0 +1,20 @@
+{
+  "supplier_name": "ענן נתונים פתרונות תוכנה בע\"מ",
+  "supplier_vat_id": "515602340",
+  "invoice_number": "79459",
+  "invoice_date": "2026-12-07",
+  "document_type": "חשבונית מס",
+  "line_items": [
+    {
+      "description": "רישיון משתמש נוסף",
+      "quantity": 1.0,
+      "unit_price": 111.1,
+      "total": 111.1
+    }
+  ],
+  "subtotal": 111.1,
+  "vat_amount": 20.0,
+  "total": 131.1,
+  "currency": "ILS",
+  "category": "תוכנה"
+}
