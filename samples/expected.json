@@ -1,0 +1,806 @@
+[
+  {
+    "file": "inv_01.pdf",
+    "supplier_name": "מוניות הדרך",
+    "supplier_vat_id": "039451276",
+    "invoice_number": "80525",
+    "invoice_date": "2026-11-10",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "נסיעה לבנק",
+        "quantity": 3,
+        "unit_price": 61.65,
+        "total": 184.95
+      },
+      {
+        "description": "נסיעה לפגישת לקוח",
+        "quantity": 1,
+        "unit_price": 78.02,
+        "total": 78.02
+      }
+    ],
+    "subtotal": 262.97,
+    "vat_amount": 47.33,
+    "total": 310.3,
+    "currency": "ILS",
+    "category": "נסיעות",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_02.pdf",
+    "supplier_name": "אופיס פלוס בע\"מ",
+    "supplier_vat_id": "514238761",
+    "invoice_number": "58345",
+    "invoice_date": "2026-12-12",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "קלסרים, מארז 10",
+        "quantity": 3,
+        "unit_price": 57.71,
+        "total": 173.13
+      }
+    ],
+    "subtotal": 173.13,
+    "vat_amount": 31.16,
+    "total": 204.29,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_03.pdf",
+    "supplier_name": "דפוס הצבע בע\"מ",
+    "supplier_vat_id": "516018273",
+    "invoice_number": "25263",
+    "invoice_date": "2026-12-14",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "מעטפות ממותגות",
+        "quantity": 3,
+        "unit_price": 192.07,
+        "total": 576.21
+      }
+    ],
+    "subtotal": 576.21,
+    "vat_amount": 103.72,
+    "total": 679.93,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_04.png",
+    "supplier_name": "נכסי הגבעה בע\"מ",
+    "supplier_vat_id": "513377902",
+    "invoice_number": "77893",
+    "invoice_date": "2026-09-26",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "דמי ניהול",
+        "quantity": 3,
+        "unit_price": 520.92,
+        "total": 1562.76
+      },
+      {
+        "description": "שכירות משרד, חודש",
+        "quantity": 1,
+        "unit_price": 6472.95,
+        "total": 6472.95
+      }
+    ],
+    "subtotal": 8035.71,
+    "vat_amount": 1446.43,
+    "total": 9482.14,
+    "currency": "ILS",
+    "category": "שכירות",
+    "_planted_issue": null,
+    "_file_kind": "png"
+  },
+  {
+    "file": "inv_05.pdf",
+    "supplier_name": "אופיס פלוס בע\"מ",
+    "supplier_vat_id": "514238761",
+    "invoice_number": "23444",
+    "invoice_date": "2026-10-23",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "נייר A4, קרטון",
+        "quantity": 3,
+        "unit_price": 102.35,
+        "total": 307.05
+      }
+    ],
+    "subtotal": 307.05,
+    "vat_amount": 55.27,
+    "total": 362.32,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_06.pdf",
+    "supplier_name": "טכנו שירות מחשבים",
+    "supplier_vat_id": "037745120",
+    "invoice_number": "25992",
+    "invoice_date": "2026-12-21",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "החלפת מקלדת",
+        "quantity": 1,
+        "unit_price": 235.38,
+        "total": 235.38
+      }
+    ],
+    "subtotal": 235.38,
+    "vat_amount": 42.37,
+    "total": 277.75,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_07.pdf",
+    "supplier_name": "נכסי הגבעה בע\"מ",
+    "supplier_vat_id": "513377902",
+    "invoice_number": "72769",
+    "invoice_date": "2026-10-26",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "דמי ניהול",
+        "quantity": 1,
+        "unit_price": 484.62,
+        "total": 484.62
+      },
+      {
+        "description": "שכירות משרד, חודש",
+        "quantity": 1,
+        "unit_price": 6690.92,
+        "total": 6690.92
+      }
+    ],
+    "subtotal": 7175.54,
+    "vat_amount": 1291.6,
+    "total": 8467.14,
+    "currency": "ILS",
+    "category": "שכירות",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_08.pdf",
+    "supplier_name": "טכנו שירות מחשבים",
+    "supplier_vat_id": "037745120",
+    "invoice_number": "29640",
+    "invoice_date": "2026-12-21",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "החלפת מקלדת",
+        "quantity": 1,
+        "unit_price": 198.41,
+        "total": 198.41
+      }
+    ],
+    "subtotal": 198.41,
+    "vat_amount": 35.71,
+    "total": 334.12,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": "math_mismatch",
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_09.pdf",
+    "supplier_name": "נכסי הגבעה בע\"מ",
+    "supplier_vat_id": "513377902",
+    "invoice_number": "75163",
+    "invoice_date": "2026-11-26",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "דמי ניהול",
+        "quantity": 1,
+        "unit_price": 498.49,
+        "total": 498.49
+      },
+      {
+        "description": "שכירות משרד, חודש",
+        "quantity": 1,
+        "unit_price": 6456.65,
+        "total": 6456.65
+      }
+    ],
+    "subtotal": 6955.14,
+    "vat_amount": 1251.93,
+    "total": 8207.07,
+    "currency": "ILS",
+    "category": "שכירות",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_10.pdf",
+    "supplier_name": "מוניות הדרך",
+    "supplier_vat_id": "039451276",
+    "invoice_number": "33992",
+    "invoice_date": "2026-09-14",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "נסיעה לבנק",
+        "quantity": 1,
+        "unit_price": 59.26,
+        "total": 59.26
+      },
+      {
+        "description": "נסיעה לפגישת לקוח",
+        "quantity": 3,
+        "unit_price": 80.9,
+        "total": 242.7
+      }
+    ],
+    "subtotal": 301.96,
+    "vat_amount": 54.35,
+    "total": 356.31,
+    "currency": "ILS",
+    "category": "נסיעות",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_11.png",
+    "supplier_name": "קפה ומאפה השכונה",
+    "supplier_vat_id": "036912455",
+    "invoice_number": "11839",
+    "invoice_date": "2026-09-03",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "מגש מאפים",
+        "quantity": 1,
+        "unit_price": 225.34,
+        "total": 225.34
+      },
+      {
+        "description": "כיבוד לישיבה",
+        "quantity": 2,
+        "unit_price": 167.27,
+        "total": 334.54
+      }
+    ],
+    "subtotal": 559.88,
+    "vat_amount": 100.78,
+    "total": 660.66,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": null,
+    "_file_kind": "photo"
+  },
+  {
+    "file": "inv_12.pdf",
+    "supplier_name": "ענן נתונים פתרונות תוכנה בע\"מ",
+    "supplier_vat_id": "515602348",
+    "invoice_number": "15853",
+    "invoice_date": "2026-12-25",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "מנוי חודשי למערכת הנהלת חשבונות",
+        "quantity": 1,
+        "unit_price": 415.87,
+        "total": 415.87
+      }
+    ],
+    "subtotal": 415.87,
+    "vat_amount": 74.86,
+    "total": 490.73,
+    "currency": "ILS",
+    "category": "תוכנה",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_13.pdf",
+    "supplier_name": "ענן נתונים פתרונות תוכנה בע\"מ",
+    "supplier_vat_id": "515602348",
+    "invoice_number": "85272",
+    "invoice_date": "2026-11-25",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "מנוי חודשי למערכת הנהלת חשבונות",
+        "quantity": 1,
+        "unit_price": 464.81,
+        "total": 464.81
+      }
+    ],
+    "subtotal": 464.81,
+    "vat_amount": 79.02,
+    "total": 543.83,
+    "currency": "ILS",
+    "category": "תוכנה",
+    "_planted_issue": "wrong_vat_rate",
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_14.pdf",
+    "supplier_name": "אופיס פלוס בע\"מ",
+    "supplier_vat_id": "514238761",
+    "invoice_number": "27740",
+    "invoice_date": "2026-10-26",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "נייר A4, קרטון",
+        "quantity": 3,
+        "unit_price": 102.14,
+        "total": 306.42
+      },
+      {
+        "description": "טונר למדפסת",
+        "quantity": 3,
+        "unit_price": 306.6,
+        "total": 919.8
+      },
+      {
+        "description": "קלסרים, מארז 10",
+        "quantity": 2,
+        "unit_price": 62.02,
+        "total": 124.04
+      }
+    ],
+    "subtotal": 1350.26,
+    "vat_amount": 243.05,
+    "total": 1593.31,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_15.pdf",
+    "supplier_name": "דפוס הצבע בע\"מ",
+    "supplier_vat_id": "516018273",
+    "invoice_number": "19625",
+    "invoice_date": "2026-12-02",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "כרטיסי ביקור, 500 יח'",
+        "quantity": 2,
+        "unit_price": 252.79,
+        "total": 505.58
+      },
+      {
+        "description": "מעטפות ממותגות",
+        "quantity": 1,
+        "unit_price": 185.8,
+        "total": 185.8
+      }
+    ],
+    "subtotal": 691.38,
+    "vat_amount": 124.45,
+    "total": 815.83,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_16.png",
+    "supplier_name": "דפוס הצבע בע\"מ",
+    "supplier_vat_id": "516018273",
+    "invoice_number": "99495",
+    "invoice_date": "2026-11-10",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "כרטיסי ביקור, 500 יח'",
+        "quantity": 3,
+        "unit_price": 278.66,
+        "total": 835.98
+      }
+    ],
+    "subtotal": 835.98,
+    "vat_amount": 150.48,
+    "total": 986.46,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "png"
+  },
+  {
+    "file": "inv_17.pdf",
+    "supplier_name": "קשר תקשורת בע\"מ",
+    "supplier_vat_id": "512954367",
+    "invoice_number": "32378",
+    "invoice_date": "2026-11-05",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "קו טלפון נוסף",
+        "quantity": 2,
+        "unit_price": 45.64,
+        "total": 91.28
+      }
+    ],
+    "subtotal": 91.28,
+    "vat_amount": 16.43,
+    "total": 107.71,
+    "currency": "ILS",
+    "category": "תוכנה",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_18.pdf",
+    "supplier_name": "טכנו שירות מחשבים",
+    "supplier_vat_id": "037745120",
+    "invoice_number": "81403",
+    "invoice_date": "2026-12-27",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "החלפת מקלדת",
+        "quantity": 1,
+        "unit_price": 222.08,
+        "total": 222.08
+      },
+      {
+        "description": "שעת טכנאי",
+        "quantity": 1,
+        "unit_price": 234.77,
+        "total": 234.77
+      },
+      {
+        "description": "תיקון מחשב נייד",
+        "quantity": 1,
+        "unit_price": 318.17,
+        "total": 318.17
+      }
+    ],
+    "subtotal": 775.02,
+    "vat_amount": 139.5,
+    "total": 914.52,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_19.pdf",
+    "supplier_name": "ענן נתונים פתרונות תוכנה בע\"מ",
+    "supplier_vat_id": "515602348",
+    "invoice_number": "79459",
+    "invoice_date": "2026-12-07",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "רישיון משתמש נוסף",
+        "quantity": 1,
+        "unit_price": 111.1,
+        "total": 111.1
+      }
+    ],
+    "subtotal": 111.1,
+    "vat_amount": 20.0,
+    "total": 131.1,
+    "currency": "ILS",
+    "category": "תוכנה",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_20.pdf",
+    "supplier_name": "קשר תקשורת בע\"מ",
+    "supplier_vat_id": "512954367",
+    "invoice_number": "64275",
+    "invoice_date": "2026-10-28",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "קו טלפון נוסף",
+        "quantity": 144,
+        "unit_price": 44.33,
+        "total": 6383.52
+      }
+    ],
+    "subtotal": 6383.52,
+    "vat_amount": 1149.03,
+    "total": 7532.55,
+    "currency": "ILS",
+    "category": "תוכנה",
+    "_planted_issue": "amount_outlier",
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_21.pdf",
+    "supplier_name": "קפה ומאפה השכונה",
+    "supplier_vat_id": "036912455",
+    "invoice_number": "64491",
+    "invoice_date": "2026-12-10",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "כיבוד לישיבה",
+        "quantity": 1,
+        "unit_price": 171.48,
+        "total": 171.48
+      },
+      {
+        "description": "מגש מאפים",
+        "quantity": 2,
+        "unit_price": 263.96,
+        "total": 527.92
+      }
+    ],
+    "subtotal": 699.4,
+    "vat_amount": 125.89,
+    "total": 825.29,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_22.pdf",
+    "supplier_name": "קשר תקשורת בע\"מ",
+    "supplier_vat_id": "512954367",
+    "invoice_number": "22394",
+    "invoice_date": "2026-10-28",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "קו טלפון נוסף",
+        "quantity": 1,
+        "unit_price": 45.25,
+        "total": 45.25
+      },
+      {
+        "description": "חבילת אינטרנט עסקית",
+        "quantity": 3,
+        "unit_price": 307.21,
+        "total": 921.63
+      }
+    ],
+    "subtotal": 966.88,
+    "vat_amount": 174.04,
+    "total": 1140.92,
+    "currency": "ILS",
+    "category": "תוכנה",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_23.pdf",
+    "supplier_name": "קפה ומאפה השכונה",
+    "supplier_vat_id": "036912455",
+    "invoice_number": "63477",
+    "invoice_date": "2026-10-18",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "כיבוד לישיבה",
+        "quantity": 2,
+        "unit_price": 185.24,
+        "total": 370.48
+      }
+    ],
+    "subtotal": 370.48,
+    "vat_amount": 66.69,
+    "total": 437.17,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_24.pdf",
+    "supplier_name": "מוניות הדרך",
+    "supplier_vat_id": "039451276",
+    "invoice_number": "91367",
+    "invoice_date": "2026-09-23",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "נסיעה לפגישת לקוח",
+        "quantity": 3,
+        "unit_price": 88.18,
+        "total": 264.54
+      },
+      {
+        "description": "נסיעה לבנק",
+        "quantity": 3,
+        "unit_price": 56.6,
+        "total": 169.8
+      }
+    ],
+    "subtotal": 434.34,
+    "vat_amount": 78.18,
+    "total": 512.52,
+    "currency": "ILS",
+    "category": "נסיעות",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_25.pdf",
+    "supplier_name": "ענן נתונים פתרונות תוכנה בע\"מ",
+    "supplier_vat_id": "515602348",
+    "invoice_number": "32449",
+    "invoice_date": "2026-10-04",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "רישיון משתמש נוסף",
+        "quantity": 1,
+        "unit_price": 126.76,
+        "total": 126.76
+      },
+      {
+        "description": "מנוי חודשי למערכת הנהלת חשבונות",
+        "quantity": 1,
+        "unit_price": 490.94,
+        "total": 490.94
+      }
+    ],
+    "subtotal": 617.7,
+    "vat_amount": 111.19,
+    "total": 728.89,
+    "currency": "ILS",
+    "category": "תוכנה",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_26.pdf",
+    "supplier_name": "אופיס פלוס בע\"מ",
+    "supplier_vat_id": "514238761",
+    "invoice_number": "43570",
+    "invoice_date": "2026-11-03",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "נייר A4, קרטון",
+        "quantity": 1,
+        "unit_price": 96.67,
+        "total": 96.67
+      },
+      {
+        "description": "קלסרים, מארז 10",
+        "quantity": 1,
+        "unit_price": 57.49,
+        "total": 57.49
+      },
+      {
+        "description": "טונר למדפסת",
+        "quantity": 1,
+        "unit_price": 298.33,
+        "total": 298.33
+      }
+    ],
+    "subtotal": 452.49,
+    "vat_amount": 81.45,
+    "total": 533.94,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_27.png",
+    "supplier_name": "נכסי הגבעה בע\"מ",
+    "supplier_vat_id": "513377902",
+    "invoice_number": "50621",
+    "invoice_date": "2026-12-04",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "דמי ניהול",
+        "quantity": 1,
+        "unit_price": 437.5,
+        "total": 437.5
+      },
+      {
+        "description": "שכירות משרד, חודש",
+        "quantity": 1,
+        "unit_price": 6155.79,
+        "total": 6155.79
+      }
+    ],
+    "subtotal": 6593.29,
+    "vat_amount": 1186.79,
+    "total": 7780.08,
+    "currency": "ILS",
+    "category": "שכירות",
+    "_planted_issue": null,
+    "_file_kind": "png"
+  },
+  {
+    "file": "inv_28.pdf",
+    "supplier_name": "קפה ומאפה השכונה",
+    "supplier_vat_id": "036912455",
+    "invoice_number": "65852",
+    "invoice_date": "2026-11-22",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "מגש מאפים",
+        "quantity": 2,
+        "unit_price": 231.17,
+        "total": 462.34
+      },
+      {
+        "description": "כיבוד לישיבה",
+        "quantity": 1,
+        "unit_price": 183.39,
+        "total": 183.39
+      }
+    ],
+    "subtotal": 645.73,
+    "vat_amount": 116.23,
+    "total": 761.96,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": null,
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_29.pdf",
+    "supplier_name": "אופיס פלוס בע\"מ",
+    "supplier_vat_id": "514238761",
+    "invoice_number": "23444",
+    "invoice_date": "2026-10-23",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "נייר A4, קרטון",
+        "quantity": 3,
+        "unit_price": 102.35,
+        "total": 307.05
+      }
+    ],
+    "subtotal": 307.05,
+    "vat_amount": 55.27,
+    "total": 362.32,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": "duplicate",
+    "_file_kind": "pdf"
+  },
+  {
+    "file": "inv_30.png",
+    "supplier_name": "קפה ומאפה השכונה",
+    "supplier_vat_id": "036912455",
+    "invoice_number": "63477",
+    "invoice_date": "2026-10-18",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "כיבוד לישיבה",
+        "quantity": 2,
+        "unit_price": 185.24,
+        "total": 370.48
+      }
+    ],
+    "subtotal": 370.48,
+    "vat_amount": 66.69,
+    "total": 437.17,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": "duplicate",
+    "_file_kind": "photo"
+  }
+]

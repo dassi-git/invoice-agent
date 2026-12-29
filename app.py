@@ -1,0 +1,108 @@
+"""ממשק ווב: העלאת חשבוניות, בדיקה, דוח חודשי ושאלות בעברית.
+
+הרצה:  .venv/Scripts/python app.py   ואז לפתוח את הכתובת שמודפסת.
+"""
+import shutil
+from pathlib import Path
+
+import gradio as gr
+
+from invoice_agent import db
+from invoice_agent.ask import ask
+from invoice_agent.pipeline import DB_PATH, ROOT, estimate, run
+from invoice_agent.queries import Table, list_invoices, list_issues
+from invoice_agent.report import monthly_report
+
+UPLOADS = ROOT / "data" / "uploads"
+SAMPLES = ROOT / "samples"
+RTL = "body, .gradio-container { direction: rtl; text-align: right; } table { direction: rtl; }"
+
+
+def _rows(t: Table) -> list[list]:
+    return [list(r) for r in t.rows]
+
+
+def _stage(files: list[str] | None, use_samples: bool) -> list[Path]:
+    paths = []
+    if use_samples:
+        paths += sorted(p for p in SAMPLES.glob("inv_*"))
+    if files:
+        UPLOADS.mkdir(parents=True, exist_ok=True)
+        for f in files:
+            dest = UPLOADS / Path(f).name
+            shutil.copy(f, dest)
+            paths.append(dest)
+    return paths
+
+
+def on_estimate(files, use_samples):
+    paths = _stage(files, use_samples)
+    if not paths:
+        return "לא נבחרו קבצים."
+    new, cost = estimate(paths)
+    return (f"נבחרו {len(paths)} קבצים. {new} חדשים יישלחו לחילוץ, "
+            f"עלות משוערת ${cost:.2f}. השאר כבר חולצו בעבר ולא יעלו כסף.")
+
+
+def on_run(files, use_samples):
+    paths = _stage(files, use_samples)
+    if not paths:
+        raise gr.Error("לא נבחרו קבצים")
+    res = run(paths)
+    con = db.connect(DB_PATH)
+    flagged = sum(1 for v in res.issues.values() if v)
+    msg = (f"עובדו {len(res.invoices)} חשבוניות, {flagged} סומנו לבדיקה. "
+           f"קריאות API: {res.api_calls}, עלות בפועל: ${res.cost_usd:.2f}.")
+    if res.errors:
+        msg += "\nנכשלו: " + "; ".join(f"{k}: {v}" for k, v in res.errors.items())
+    return msg, _rows(list_invoices(con)), _rows(list_issues(con))
+
+
+def on_report(month):
+    try:
+        path = monthly_report(db.connect(DB_PATH), month.strip(), ROOT / "reports")
+    except ValueError:
+        raise gr.Error("חודש בפורמט YYYY-MM, למשל 2026-11")
+    return str(path)
+
+
+def on_ask(question):
+    if not question.strip():
+        raise gr.Error("כתבי שאלה")
+    a = ask(question, db.connect(DB_PATH))
+    total = f"סה\"כ: {a.table.total:,.2f} ₪" if a.table and a.table.total is not None else ""
+    info = f"הבנתי: {a.plan.understood_as}\nפונקציה: {a.plan.query}   |   עלות: ${a.cost_usd:.3f}"
+    if a.table is None:
+        return info, [], ""
+    return info, gr.update(value=_rows(a.table), headers=a.table.columns), total
+
+
+with gr.Blocks(title="סוכן חשבוניות") as demo:
+    gr.Markdown("# סוכן חשבוניות והוצאות\nחילוץ נתונים מחשבוניות, בדיקת סכומים ומע\"מ, זיהוי כפולות וחריגות, דוח חודשי ושאלות בעברית.")
+    with gr.Tab("חשבוניות"):
+        files = gr.File(label="חשבוניות (PDF או תמונה)", file_count="multiple", file_types=[".pdf", ".png", ".jpg", ".jpeg"])
+        use_samples = gr.Checkbox(value=True, label="לכלול את 30 חשבוניות הדמה")
+        with gr.Row():
+            est_btn = gr.Button("הערכת עלות")
+            run_btn = gr.Button("עיבוד", variant="primary")
+        status = gr.Textbox(label="מצב", lines=2)
+        invoices = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "קטגוריה", "כולל מע\"מ", "סטטוס"], label="כל החשבוניות")
+        issues = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "הבעיה"], label="לבדיקה")
+        est_btn.click(on_estimate, [files, use_samples], status)
+        run_btn.click(on_run, [files, use_samples], [status, invoices, issues])
+    with gr.Tab("דוח חודשי"):
+        month = gr.Textbox(label="חודש (YYYY-MM)", value="2026-11")
+        report_btn = gr.Button("הפקת דוח Excel", variant="primary")
+        report_file = gr.File(label="הדוח")
+        report_btn.click(on_report, month, report_file)
+    with gr.Tab("שאלה בעברית"):
+        question = gr.Textbox(label="שאלה", placeholder="למשל: כמה הוצאנו על תוכנה ברבעון?")
+        ask_btn = gr.Button("שאלה", variant="primary")
+        understood = gr.Textbox(label="איך הסוכן הבין", lines=2)
+        answer = gr.Dataframe(label="תשובה (חושבה בקוד, לא במודל)")
+        answer_total = gr.Markdown()
+        ask_btn.click(on_ask, question, [understood, answer, answer_total])
+        question.submit(on_ask, question, [understood, answer, answer_total])
+
+if __name__ == "__main__":
+    demo.launch(css=RTL)

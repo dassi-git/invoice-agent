@@ -1,0 +1,42 @@
+"""בדיקת החשבון בחשבונית אחת. קוד בלבד, בלי מודל: כאן אין מקום לניחוש."""
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from config import VAT_RATE  # noqa: E402
+
+from .models import Invoice  # noqa: E402
+
+TOLERANCE = 0.01  # אגורה אחת, בגלל עיגול
+
+
+@dataclass
+class Issue:
+    code: str      # math_mismatch / wrong_vat_rate / duplicate / amount_outlier
+    message: str   # הסבר בעברית למי שבודקת
+
+
+def _close(a: float, b: float, tol: float = TOLERANCE) -> bool:
+    return abs(a - b) <= tol + 1e-9
+
+
+def check_math(inv: Invoice) -> list[Issue]:
+    issues = []
+    for i, line in enumerate(inv.line_items, 1):
+        if not _close(line.quantity * line.unit_price, line.total, 0.02):
+            issues.append(Issue("math_mismatch",
+                                f"שורה {i}: {line.quantity:g} × {line.unit_price:,.2f} אינו {line.total:,.2f}"))
+    lines_sum = sum(l.total for l in inv.line_items)
+    if not _close(lines_sum, inv.subtotal):
+        issues.append(Issue("math_mismatch", f"סכום השורות {lines_sum:,.2f} שונה מהסכום לפני מע\"מ {inv.subtotal:,.2f}"))
+    if not _close(inv.subtotal + inv.vat_amount, inv.total):
+        issues.append(Issue("math_mismatch",
+                            f"{inv.subtotal:,.2f} + מע\"מ {inv.vat_amount:,.2f} = {inv.subtotal + inv.vat_amount:,.2f}, "
+                            f"אבל מודפס סה\"כ {inv.total:,.2f}"))
+    expected_vat = round(inv.subtotal * VAT_RATE, 2)
+    if inv.document_type != "קבלה" and not _close(inv.vat_amount, expected_vat):
+        rate = inv.vat_amount / inv.subtotal * 100 if inv.subtotal else 0
+        issues.append(Issue("wrong_vat_rate",
+                            f"מע\"מ {inv.vat_amount:,.2f} (כ-{rate:.0f}%), צפוי {expected_vat:,.2f} לפי {VAT_RATE:.0%}"))
+    return issues

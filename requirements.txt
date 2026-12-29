@@ -1,0 +1,11 @@
+anthropic==2.25.0
+pydantic==2.14.4
+python-dotenv
+reportlab
+python-bidi
+pillow
+pypdfium2
+pytest
+truststore==0.10.5
+openpyxl
+gradio
