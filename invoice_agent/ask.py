@@ -81,5 +81,5 @@ def format_table(t: Table) -> str:
     lines = [t.title, " | ".join(t.columns)]
     lines += [" | ".join(cell(v) for v in row) for row in t.rows] or ["(אין תוצאות)"]
     if t.total is not None:
-        lines.append(f"סה\"כ: {t.total:,.2f} ₪")
+        lines.append(t.total_text())
     return "\n".join(lines)

@@ -39,3 +39,11 @@ def test_math_mismatch_message_shows_numbers():
 def test_receipt_skips_vat_rule():
     e = dict(EXPECTED[0], document_type="קבלה", vat_amount=0.0, total=EXPECTED[0]["subtotal"])
     assert [i.code for i in check_math(to_invoice(e))] == []
+
+
+def test_foreign_currency_skips_israeli_vat():
+    usd = next(e for e in EXPECTED if e["currency"] == "USD")
+    assert check_math(to_invoice(usd)) == []
+    # אותה חשבונית בשקלים בלי מע"מ כן צריכה להיתפס
+    codes = [i.code for i in check_math(to_invoice(dict(usd, currency="ILS", document_type="חשבונית מס")))]
+    assert codes == ["wrong_vat_rate"]

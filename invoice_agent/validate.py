@@ -34,8 +34,11 @@ def check_math(inv: Invoice) -> list[Issue]:
         issues.append(Issue("math_mismatch",
                             f"{inv.subtotal:,.2f} + מע\"מ {inv.vat_amount:,.2f} = {inv.subtotal + inv.vat_amount:,.2f}, "
                             f"אבל מודפס סה\"כ {inv.total:,.2f}"))
+    # מע"מ ישראלי נבדק רק בחשבונית בשקלים. קבלה (למשל מעוסק פטור) וחשבונית מספק
+    # מחו"ל במטבע זר לא אמורות לכלול מע"מ, ולכן הכלל לא חל עליהן.
     expected_vat = round(inv.subtotal * VAT_RATE, 2)
-    if inv.document_type != "קבלה" and not _close(inv.vat_amount, expected_vat):
+    vat_applies = inv.currency.upper() == "ILS" and inv.document_type != "קבלה"
+    if vat_applies and not _close(inv.vat_amount, expected_vat):
         rate = inv.vat_amount / inv.subtotal * 100 if inv.subtotal else 0
         issues.append(Issue("wrong_vat_rate",
                             f"מע\"מ {inv.vat_amount:,.2f} (כ-{rate:.0f}%), צפוי {expected_vat:,.2f} לפי {VAT_RATE:.0%}"))

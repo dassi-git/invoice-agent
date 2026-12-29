@@ -802,5 +802,294 @@
     "category": "ספקים",
     "_planted_issue": "duplicate",
     "_file_kind": "photo"
+  },
+  {
+    "file": "inv_31.pdf",
+    "supplier_name": "המחסן המשרדי בע\"מ",
+    "supplier_vat_id": "516240387",
+    "invoice_number": "88214",
+    "invoice_date": "2026-11-23",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "נייר A4, קרטון",
+        "quantity": 3,
+        "unit_price": 92.0,
+        "total": 276.0
+      },
+      {
+        "description": "נייר A3, חבילה",
+        "quantity": 1,
+        "unit_price": 38.5,
+        "total": 38.5
+      },
+      {
+        "description": "עטים כחולים, מארז 50",
+        "quantity": 2,
+        "unit_price": 74.0,
+        "total": 148.0
+      },
+      {
+        "description": "עטים שחורים, מארז 50",
+        "quantity": 1,
+        "unit_price": 74.0,
+        "total": 74.0
+      },
+      {
+        "description": "עפרונות, מארז 24",
+        "quantity": 1,
+        "unit_price": 22.9,
+        "total": 22.9
+      },
+      {
+        "description": "מחקים, מארז 10",
+        "quantity": 1,
+        "unit_price": 12.5,
+        "total": 12.5
+      },
+      {
+        "description": "מחדד שולחני",
+        "quantity": 2,
+        "unit_price": 18.0,
+        "total": 36.0
+      },
+      {
+        "description": "מרקרים זוהרים, סט 6",
+        "quantity": 3,
+        "unit_price": 21.0,
+        "total": 63.0
+      },
+      {
+        "description": "מרקרים ללוח מחיק, סט 4",
+        "quantity": 2,
+        "unit_price": 26.5,
+        "total": 53.0
+      },
+      {
+        "description": "ספוג ללוח מחיק",
+        "quantity": 2,
+        "unit_price": 9.9,
+        "total": 19.8
+      },
+      {
+        "description": "קלסרים, מארז 10",
+        "quantity": 2,
+        "unit_price": 58.0,
+        "total": 116.0
+      },
+      {
+        "description": "שמרדפים, מארז 100",
+        "quantity": 1,
+        "unit_price": 34.0,
+        "total": 34.0
+      },
+      {
+        "description": "חוצצים צבעוניים",
+        "quantity": 4,
+        "unit_price": 7.5,
+        "total": 30.0
+      },
+      {
+        "description": "מהדקים, קופסה",
+        "quantity": 3,
+        "unit_price": 6.8,
+        "total": 20.4
+      },
+      {
+        "description": "סיכות שדכן, קופסה",
+        "quantity": 4,
+        "unit_price": 5.5,
+        "total": 22.0
+      },
+      {
+        "description": "שדכן משרדי",
+        "quantity": 1,
+        "unit_price": 42.0,
+        "total": 42.0
+      },
+      {
+        "description": "מספריים",
+        "quantity": 2,
+        "unit_price": 16.0,
+        "total": 32.0
+      },
+      {
+        "description": "סרט דביק שקוף",
+        "quantity": 6,
+        "unit_price": 4.2,
+        "total": 25.2
+      },
+      {
+        "description": "דבק סטיק",
+        "quantity": 5,
+        "unit_price": 5.9,
+        "total": 29.5
+      },
+      {
+        "description": "פתקיות דביקות, מארז 12",
+        "quantity": 2,
+        "unit_price": 31.0,
+        "total": 62.0
+      },
+      {
+        "description": "מעטפות לבנות, 100 יח'",
+        "quantity": 1,
+        "unit_price": 45.0,
+        "total": 45.0
+      },
+      {
+        "description": "טונר למדפסת",
+        "quantity": 2,
+        "unit_price": 318.0,
+        "total": 636.0
+      },
+      {
+        "description": "סוללות AA, מארז 24",
+        "quantity": 1,
+        "unit_price": 59.0,
+        "total": 59.0
+      },
+      {
+        "description": "פח אשפה משרדי",
+        "quantity": 2,
+        "unit_price": 27.5,
+        "total": 55.0
+      }
+    ],
+    "subtotal": 1951.8,
+    "vat_amount": 351.32,
+    "total": 2303.12,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "pdf_2_pages"
+  },
+  {
+    "file": "inv_32.pdf",
+    "supplier_name": "Tallowbrook Software Inc.",
+    "supplier_vat_id": "08415527",
+    "invoice_number": "TB-2026-1187",
+    "invoice_date": "2026-12-03",
+    "document_type": "אחר",
+    "line_items": [
+      {
+        "description": "Team plan subscription - December 2026 (per seat)",
+        "quantity": 5,
+        "unit_price": 24.0,
+        "total": 120.0
+      },
+      {
+        "description": "Additional storage, 100 GB",
+        "quantity": 1,
+        "unit_price": 10.0,
+        "total": 10.0
+      },
+      {
+        "description": "Priority support add-on",
+        "quantity": 1,
+        "unit_price": 15.0,
+        "total": 15.0
+      }
+    ],
+    "subtotal": 145.0,
+    "vat_amount": 0.0,
+    "total": 145.0,
+    "currency": "USD",
+    "category": "תוכנה",
+    "_planted_issue": null,
+    "_file_kind": "pdf_english_usd"
+  },
+  {
+    "file": "inv_33.pdf",
+    "supplier_name": "המאפייה של חני",
+    "supplier_vat_id": "034518829",
+    "invoice_number": "0412",
+    "invoice_date": "2026-11-18",
+    "document_type": "קבלה",
+    "line_items": [
+      {
+        "description": "עוגת שמרים גדולה",
+        "quantity": 2,
+        "unit_price": 65.0,
+        "total": 130.0
+      },
+      {
+        "description": "מגש עוגיות",
+        "quantity": 1,
+        "unit_price": 90.0,
+        "total": 90.0
+      }
+    ],
+    "subtotal": 220.0,
+    "vat_amount": 0.0,
+    "total": 220.0,
+    "currency": "ILS",
+    "category": "ספקים",
+    "_planted_issue": null,
+    "_file_kind": "pdf_receipt_exempt"
+  },
+  {
+    "file": "inv_34.jpg",
+    "supplier_name": "כלי כתיבה המרכז בע\"מ",
+    "supplier_vat_id": "515873904",
+    "invoice_number": "30517",
+    "invoice_date": "2026-10-14",
+    "document_type": "חשבונית מס",
+    "line_items": [
+      {
+        "description": "עטים כחולים, מארז 50",
+        "quantity": 1,
+        "unit_price": 75.0,
+        "total": 75.0
+      },
+      {
+        "description": "מחברות A4, 10 יח'",
+        "quantity": 2,
+        "unit_price": 48.0,
+        "total": 96.0
+      },
+      {
+        "description": "מרקרים, סט 12",
+        "quantity": 1,
+        "unit_price": 39.0,
+        "total": 39.0
+      }
+    ],
+    "subtotal": 210.0,
+    "vat_amount": 37.8,
+    "total": 247.8,
+    "currency": "ILS",
+    "category": "משרד",
+    "_planted_issue": null,
+    "_file_kind": "bad_scan"
+  },
+  {
+    "file": "inv_35.jpg",
+    "supplier_name": "מוניות העיר הלבנה",
+    "supplier_vat_id": "038264915",
+    "invoice_number": "7741",
+    "invoice_date": "2026-12-08",
+    "document_type": "חשבונית מס/קבלה",
+    "line_items": [
+      {
+        "description": "נסיעה לכנס בתל אביב",
+        "quantity": 1,
+        "unit_price": 210.0,
+        "total": 210.0
+      },
+      {
+        "description": "המתנה, חצי שעה",
+        "quantity": 1,
+        "unit_price": 40.0,
+        "total": 40.0
+      }
+    ],
+    "subtotal": 250.0,
+    "vat_amount": 45.0,
+    "total": 295.0,
+    "currency": "ILS",
+    "category": "נסיעות",
+    "_planted_issue": null,
+    "_file_kind": "dim_photo"
   }
 ]

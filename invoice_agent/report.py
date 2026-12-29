@@ -24,14 +24,19 @@ def _sheet(wb: Workbook, title: str, table: Table, first: bool = False) -> None:
     for row in table.rows:
         ws.append(list(row))
     if table.total is not None:
-        ws.append(["סה\"כ"] + [None] * (len(table.columns) - 2) + [table.total])
-        for c in ws[ws.max_row]:
-            c.font = Font(bold=True)
+        # שורת סה"כ בשקלים, ושורה נפרדת לכל מטבע זר (לא מחברים מטבעות)
+        totals = [("סה\"כ (₪)", table.total)] + [(f"סה\"כ ({c}, בלי המרה)", v) for c, v in sorted(table.foreign.items())]
+        for label, value in totals:
+            row = [label] + [None] * (len(table.columns) - 1)
+            row[table.total_col] = value
+            ws.append(row)
+            for c in ws[ws.max_row]:
+                c.font = Font(bold=True)
     for row in ws.iter_rows(min_row=2):
         for c in row:
             if isinstance(c.value, float):
                 c.number_format = "#,##0.00"
-            if "status" in table.title and c.value == "needs_review":
+            if c.value == "needs_review":
                 c.fill = WARN
     for col in ws.columns:
         width = max(len(str(c.value or "")) for c in col)

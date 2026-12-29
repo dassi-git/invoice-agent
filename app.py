@@ -15,11 +15,22 @@ from invoice_agent.report import monthly_report
 
 UPLOADS = ROOT / "data" / "uploads"
 SAMPLES = ROOT / "samples"
-RTL = "body, .gradio-container { direction: rtl; text-align: right; } table { direction: rtl; }"
+# Gradio מציג טבלאות משמאל לימין, ולכן הופכים את כל הטבלה יחד (כותרות ושורות),
+# אחרת הכותרות והעמודות לא מתיישרות. נבדק בצילום מסך.
+RTL = ("body, .gradio-container { direction: rtl; text-align: right; } "
+       ".table-wrap, .table-wrap table, .virtual-table-viewport { direction: rtl !important; } "
+       ".table-wrap th, .table-wrap .body-cell, .table-wrap .body-cell * { text-align: right !important; }")
+STATUS = {"ok": "תקין", "needs_review": "לבדיקה"}
+
+
+def _cell(v):
+    if isinstance(v, float):
+        return f"{v:,.2f}"  # 247.80 ולא 247.8
+    return STATUS.get(v, v)
 
 
 def _rows(t: Table) -> list[list]:
-    return [list(r) for r in t.rows]
+    return [[_cell(v) for v in r] for r in t.rows]
 
 
 def _stage(files: list[str] | None, use_samples: bool) -> list[Path]:
@@ -41,7 +52,7 @@ def on_estimate(files, use_samples):
         return "לא נבחרו קבצים."
     new, cost = estimate(paths)
     return (f"נבחרו {len(paths)} קבצים. {new} חדשים יישלחו לחילוץ, "
-            f"עלות משוערת ${cost:.2f}. השאר כבר חולצו בעבר ולא יעלו כסף.")
+            f"עלות משוערת: {cost:.2f} דולר. השאר כבר חולצו בעבר ולא יעלו כסף.")
 
 
 def on_run(files, use_samples):
@@ -51,8 +62,8 @@ def on_run(files, use_samples):
     res = run(paths)
     con = db.connect(DB_PATH)
     flagged = sum(1 for v in res.issues.values() if v)
-    msg = (f"עובדו {len(res.invoices)} חשבוניות, {flagged} סומנו לבדיקה. "
-           f"קריאות API: {res.api_calls}, עלות בפועל: ${res.cost_usd:.2f}.")
+    msg = (f"עובדו {len(res.invoices)} חשבוניות, {flagged} סומנו לבדיקה.\n"
+           f"נשלחו לחילוץ: {res.api_calls} קבצים, עלות בפועל: {res.cost_usd:.2f} דולר.")
     if res.errors:
         msg += "\nנכשלו: " + "; ".join(f"{k}: {v}" for k, v in res.errors.items())
     return msg, _rows(list_invoices(con)), _rows(list_issues(con))
@@ -70,8 +81,8 @@ def on_ask(question):
     if not question.strip():
         raise gr.Error("כתבי שאלה")
     a = ask(question, db.connect(DB_PATH))
-    total = f"סה\"כ: {a.table.total:,.2f} ₪" if a.table and a.table.total is not None else ""
-    info = f"הבנתי: {a.plan.understood_as}\nפונקציה: {a.plan.query}   |   עלות: ${a.cost_usd:.3f}"
+    total = a.table.total_text() if a.table else ""
+    info = f"הבנתי: {a.plan.understood_as}\nפונקציה: {a.plan.query}\nעלות השאלה: {a.cost_usd:.3f} דולר"
     if a.table is None:
         return info, [], ""
     return info, gr.update(value=_rows(a.table), headers=a.table.columns), total
@@ -81,12 +92,12 @@ with gr.Blocks(title="סוכן חשבוניות") as demo:
     gr.Markdown("# סוכן חשבוניות והוצאות\nחילוץ נתונים מחשבוניות, בדיקת סכומים ומע\"מ, זיהוי כפולות וחריגות, דוח חודשי ושאלות בעברית.")
     with gr.Tab("חשבוניות"):
         files = gr.File(label="חשבוניות (PDF או תמונה)", file_count="multiple", file_types=[".pdf", ".png", ".jpg", ".jpeg"])
-        use_samples = gr.Checkbox(value=True, label="לכלול את 30 חשבוניות הדמה")
+        use_samples = gr.Checkbox(value=True, label=f"לכלול את {len(list(SAMPLES.glob('inv_*')))} חשבוניות הדמה")
         with gr.Row():
             est_btn = gr.Button("הערכת עלות")
             run_btn = gr.Button("עיבוד", variant="primary")
         status = gr.Textbox(label="מצב", lines=2)
-        invoices = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "קטגוריה", "כולל מע\"מ", "סטטוס"], label="כל החשבוניות")
+        invoices = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "קטגוריה", "סכום", "מטבע", "סטטוס"], label="כל החשבוניות")
         issues = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "הבעיה"], label="לבדיקה")
         est_btn.click(on_estimate, [files, use_samples], status)
         run_btn.click(on_run, [files, use_samples], [status, invoices, issues])
@@ -98,9 +109,9 @@ with gr.Blocks(title="סוכן חשבוניות") as demo:
     with gr.Tab("שאלה בעברית"):
         question = gr.Textbox(label="שאלה", placeholder="למשל: כמה הוצאנו על תוכנה ברבעון?")
         ask_btn = gr.Button("שאלה", variant="primary")
-        understood = gr.Textbox(label="איך הסוכן הבין", lines=2)
+        understood = gr.Textbox(label="איך הסוכן הבין", lines=3)
         answer = gr.Dataframe(label="תשובה (חושבה בקוד, לא במודל)")
-        answer_total = gr.Markdown()
+        answer_total = gr.Markdown(rtl=True)
         ask_btn.click(on_ask, question, [understood, answer, answer_total])
         question.submit(on_ask, question, [understood, answer, answer_total])
 

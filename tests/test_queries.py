@@ -24,8 +24,8 @@ def con(tmp_path: Path) -> sqlite3.Connection:
     return c
 
 
-def expected_sum(pred) -> float:
-    return round(sum(e["total"] for e in EXPECTED if pred(e)), 2)
+def expected_sum(pred, currency="ILS") -> float:
+    return round(sum(e["total"] for e in EXPECTED if pred(e) and e["currency"] == currency), 2)
 
 
 def test_total_by_category_matches_python_sum(con):
@@ -38,7 +38,7 @@ def test_total_by_category_matches_python_sum(con):
 def test_top_suppliers_limit_and_order(con):
     t = run_query(con, "total_by_supplier", n=3)
     assert len(t.rows) == 3
-    assert t.rows[0][3] >= t.rows[1][3] >= t.rows[2][3]
+    assert t.rows[0][4] >= t.rows[1][4] >= t.rows[2][4]
     assert t.total is None  # לא מסכמים רק חלק מהספקים
 
 
@@ -56,6 +56,15 @@ def test_vat_total(con):
     assert run_query(con, "vat_total").total == round(sum(e["vat_amount"] for e in EXPECTED), 2)
 
 
+def test_currencies_are_not_mixed(con):
+    t = run_query(con, "total_by_category", start="2026-12-01", end="2026-12-31")
+    assert t.total == expected_sum(lambda e: e["invoice_date"].startswith("2026-12"))
+    assert t.foreign == {"USD": expected_sum(lambda e: True, currency="USD")}
+    assert "145.00 דולר" in t.total_text() and "₪" in t.total_text()
+    software = [r for r in t.rows if r[0] == "תוכנה"]
+    assert {r[1] for r in software} == {"ILS", "USD"}  # שורה נפרדת לכל מטבע
+
+
 def test_unknown_query_rejected(con):
     with pytest.raises(ValueError):
         run_query(con, "drop_table")
@@ -71,8 +80,11 @@ def test_monthly_report(con, tmp_path):
     wb = load_workbook(path)
     assert wb.sheetnames[:3] == ["לפי קטגוריה", "לפי ספק", "כל החשבוניות"]
     assert wb["לפי קטגוריה"].sheet_view.rightToLeft
-    totals_row = [c.value for c in wb["לפי קטגוריה"][wb["לפי קטגוריה"].max_row]]
-    assert totals_row[-1] == expected_sum(lambda e: e["invoice_date"].startswith("2026-12"))
+    rows = {r[0]: r for r in wb["לפי קטגוריה"].iter_rows(values_only=True)}
+    assert rows["סה\"כ (₪)"][-1] == expected_sum(lambda e: e["invoice_date"].startswith("2026-12"))
+    assert rows["סה\"כ (USD, בלי המרה)"][-1] == expected_sum(lambda e: True, currency="USD")
+    inv_sheet = list(wb["כל החשבוניות"].iter_rows(values_only=True))
+    assert inv_sheet[-2][0] == "סה\"כ (₪)" and inv_sheet[-2][4] is not None  # הסכום בעמודת הסכום
 
 
 def test_format_table(con):

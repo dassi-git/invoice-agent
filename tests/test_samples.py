@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+import pypdfium2
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,8 +15,8 @@ from invoice_agent.models import Invoice  # noqa: E402
 EXPECTED = json.loads((ROOT / "samples/expected.json").read_text(encoding="utf-8"))
 
 
-def test_thirty_invoices_and_files_exist():
-    assert len(EXPECTED) == 30
+def test_all_invoices_and_files_exist():
+    assert len(EXPECTED) == 35  # 30 רגילות + 5 קשות (make_hard_samples.py)
     for e in EXPECTED:
         assert (ROOT / "samples" / e["file"]).exists(), e["file"]
 
@@ -29,7 +30,8 @@ def test_expected_matches_model(e):
                          ids=lambda e: e["file"])
 def test_clean_invoices_add_up(e):
     assert round(sum(l["total"] for l in e["line_items"]), 2) == e["subtotal"]
-    assert e["vat_amount"] == round(e["subtotal"] * VAT_RATE + 1e-9, 2)
+    no_vat = e["document_type"] == "קבלה" or e["currency"] != "ILS"
+    assert e["vat_amount"] == (0.0 if no_vat else round(e["subtotal"] * VAT_RATE + 1e-9, 2))
     assert round(e["subtotal"] + e["vat_amount"], 2) == e["total"]
 
 
@@ -48,9 +50,21 @@ def test_planted_issues():
     assert len(by["amount_outlier"]) == 1
 
 
+def test_hard_samples():
+    kinds = {e["_file_kind"]: e for e in EXPECTED[30:]}
+    assert set(kinds) == {"pdf_2_pages", "pdf_english_usd", "pdf_receipt_exempt", "bad_scan", "dim_photo"}
+    assert len(pypdfium2.PdfDocument(str(ROOT / "samples" / kinds["pdf_2_pages"]["file"]))) == 2
+    assert kinds["pdf_english_usd"]["currency"] == "USD" and kinds["pdf_english_usd"]["vat_amount"] == 0
+    assert kinds["pdf_receipt_exempt"]["document_type"] == "קבלה"
+    # ספקים חדשים, פעם אחת כל אחד: כלל הסכום החריג לא אמור לגעת בהם
+    ids = [e["supplier_vat_id"] for e in EXPECTED]
+    assert all(ids.count(e["supplier_vat_id"]) == 1 for e in EXPECTED[30:])
+
+
 def test_file_blocks():
     assert _file_block(ROOT / "samples/inv_01.pdf")["type"] == "document"
     assert _file_block(ROOT / "samples/inv_04.png")["type"] == "image"
+    assert _file_block(ROOT / "samples/inv_34.jpg")["source"]["media_type"] == "image/jpeg"
     with pytest.raises(ValueError):
         _file_block(ROOT / "samples/expected.json")
 
