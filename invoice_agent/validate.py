@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from config import VAT_RATE  # noqa: E402
+from config import ALLOCATION_THRESHOLDS, VAT_RATE  # noqa: E402
 
 from .models import Invoice  # noqa: E402
 
@@ -14,7 +14,8 @@ TOLERANCE = 0.01  # אגורה אחת, בגלל עיגול
 
 @dataclass
 class Issue:
-    code: str      # math_mismatch / wrong_vat_rate / invalid_vat_id / bad_date / duplicate / amount_outlier
+    code: str      # math_mismatch / wrong_vat_rate / invalid_vat_id / bad_date / missing_allocation_number /
+                   # duplicate / amount_outlier
     message: str   # הסבר בעברית למי שבודקת
 
 
@@ -36,6 +37,27 @@ def valid_israeli_id(number: str) -> bool:
     return total % 10 == 0
 
 
+def allocation_threshold(when: date) -> float | None:
+    """הסף שהיה בתוקף ביום החשבונית, או None אם החובה עוד לא חלה."""
+    current = None
+    for start, amount in ALLOCATION_THRESHOLDS:
+        if when >= date.fromisoformat(start):
+            current = amount
+    return current
+
+
+def check_allocation(inv: Invoice, when: date) -> list[Issue]:
+    """חשבונית מס בשקלים מעל הסף בלי מספר הקצאה: המע"מ שבה לא יוכר לקיזוז.
+    קבלה (למשל מעוסק פטור) ומטבע זר לא כוללים מע"מ לקיזוז, ולכן הכלל לא חל עליהם."""
+    threshold = allocation_threshold(when)
+    if (threshold is None or inv.currency.upper() != "ILS" or inv.document_type == "קבלה"
+            or inv.subtotal <= threshold or (inv.allocation_number or "").strip()):
+        return []
+    return [Issue("missing_allocation_number",
+                  f"אין מספר הקצאה, והסכום {inv.subtotal:,.2f} מעל הסף ({threshold:,} ₪): "
+                  f"מע\"מ {inv.vat_amount:,.2f} לא יוכר לקיזוז")]
+
+
 def check_fields(inv: Invoice, today: date | None = None) -> list[Issue]:
     """שדות שאפשר לבדוק בלי חשבון: מספר עוסק ותאריך."""
     issues = []
@@ -51,6 +73,7 @@ def check_fields(inv: Invoice, today: date | None = None) -> list[Issue]:
     else:
         if when > (today or date.today()):
             issues.append(Issue("bad_date", f"תאריך עתידי: {when:%d/%m/%Y}"))
+        issues += check_allocation(inv, when)
     return issues
 
 

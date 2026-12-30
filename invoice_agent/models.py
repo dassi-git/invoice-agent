@@ -26,4 +26,6 @@ class Invoice(BaseModel):
     vat_amount: float = Field(description="סכום המע\"מ, כפי שמודפס")
     total: float = Field(description="סה\"כ לתשלום, כפי שמודפס")
     currency: str = Field(description="קוד מטבע, למשל ILS")
+    allocation_number: str | None = Field(
+        default=None, description="מספר הקצאה של רשות המסים (חשבוניות ישראל), ספרות בלבד, אם מודפס; אחרת null")
     category: Category = Field(description="סוג ההוצאה: משרד (ציוד, דפוס), תוכנה (מנויים, תקשורת), שכירות, ספקים (שירותים ומזון), נסיעות, אחר")

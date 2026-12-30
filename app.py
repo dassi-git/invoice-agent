@@ -11,6 +11,7 @@ from invoice_agent import db
 from invoice_agent.ask import ask
 from invoice_agent.pipeline import DB_PATH, ROOT, estimate, run
 from invoice_agent.queries import Table, list_invoices, list_issues
+from invoice_agent.reconcile import read_statement, reconcile
 from invoice_agent.report import monthly_report
 
 UPLOADS = ROOT / "data" / "uploads"
@@ -92,6 +93,34 @@ def on_approve(file, note):
             gr.update(choices=_pending(con), value=None), "")
 
 
+def on_reconcile(statement, use_sample):
+    path = Path(statement) if statement else (SAMPLES / "bank_statement.csv" if use_sample else None)
+    if path is None:
+        raise gr.Error("בחרי קובץ CSV מהבנק, או סמני את דף הבנק לדוגמה")
+    invoices = db.load_all(db.connect(DB_PATH))
+    if not invoices:
+        raise gr.Error("אין חשבוניות במסד. קודם עיבוד בלשונית החשבוניות")
+    try:
+        r = reconcile(invoices, read_statement(path))
+    except (KeyError, ValueError) as e:
+        raise gr.Error(f"הקובץ לא בפורמט הצפוי (תאריך, תיאור, אסמכתא, חובה, זכות): {e}") from None
+
+    def row(f):
+        i = invoices[f]
+        return [i.invoice_date, i.supplier_name, i.invoice_number, f"{i.total:,.2f}"]
+    summary = (f"הותאמו {len(r.matched)} תשלומים לחשבוניות. לא שולמו: {len(r.unpaid)}, "
+               f"שולמו פעמיים: {len(r.double_paid)}, תשלומים בלי חשבונית: {len(r.unknown)}.")
+    if r.foreign or r.paid_otherwise:
+        summary += (f"\nלא נבדקו: {len(r.foreign)} במטבע זר, ו-{len(r.paid_otherwise)} קבלות"
+                    " שלא נמצאו בבנק (כנראה מזומן או אשראי).")
+    return (summary,
+            [row(f) for f in r.unpaid],
+            [row(f) + [f"{l.when:%d/%m/%Y}", l.reference] for l, f in r.double_paid],
+            [[f"{l.when:%d/%m/%Y}", l.description, f"{l.amount:,.2f}", l.reference] for l in r.unknown],
+            [[f"{l.when:%d/%m/%Y}", l.description, f"{l.amount:,.2f}", invoices[f].supplier_name,
+              invoices[f].invoice_number] for l, f in r.matched])
+
+
 def on_report(month):
     try:
         path = monthly_report(db.connect(DB_PATH), month.strip(), ROOT / "reports")
@@ -112,7 +141,8 @@ def on_ask(question):
 
 
 with gr.Blocks(title="סוכן חשבוניות") as demo:
-    gr.Markdown("# סוכן חשבוניות והוצאות\nחילוץ נתונים מחשבוניות, בדיקת סכומים ומע\"מ, זיהוי כפולות וחריגות, דוח חודשי ושאלות בעברית.")
+    gr.Markdown("# סוכן חשבוניות והוצאות\nחילוץ נתונים מחשבוניות, בדיקת סכומים ומע\"מ, זיהוי כפולות וחריגות, "
+                "מספר הקצאה, התאמת בנקים, דוח חודשי ושאלות בעברית.")
     with gr.Tab("חשבוניות"):
         files = gr.File(label="חשבוניות (PDF או תמונה)", file_count="multiple", file_types=[".pdf", ".png", ".jpg", ".jpeg"])
         use_samples = gr.Checkbox(value=True, label=f"לכלול את {len(list(SAMPLES.glob('inv_*')))} חשבוניות הדמה")
@@ -137,6 +167,18 @@ with gr.Blocks(title="סוכן חשבוניות") as demo:
         report_btn = gr.Button("הפקת דוח Excel", variant="primary")
         report_file = gr.File(label="הדוח")
         report_btn.click(on_report, month, report_file)
+    with gr.Tab("התאמת בנקים"):
+        statement = gr.File(label="דף חשבון מהבנק (CSV: תאריך, תיאור, אסמכתא, חובה, זכות)", file_types=[".csv"])
+        use_sample_bank = gr.Checkbox(value=True, label="להשתמש בדף הבנק לדוגמה")
+        rec_btn = gr.Button("התאמה", variant="primary")
+        rec_status = gr.Textbox(label="סיכום", lines=2)
+        unpaid = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "סכום"], label="חשבוניות שלא שולמו")
+        double_paid = gr.Dataframe(headers=["תאריך", "ספק", "מספר", "סכום", "תשלום נוסף", "אסמכתא"],
+                                   label="חשבוניות ששולמו פעמיים")
+        unknown = gr.Dataframe(headers=["תאריך", "תיאור", "סכום", "אסמכתא"], label="תשלומים בלי חשבונית")
+        with gr.Accordion("כל ההתאמות", open=False):
+            matched = gr.Dataframe(headers=["תאריך תשלום", "תיאור בבנק", "סכום", "ספק", "מספר חשבונית"])
+        rec_btn.click(on_reconcile, [statement, use_sample_bank], [rec_status, unpaid, double_paid, unknown, matched])
     with gr.Tab("שאלה בעברית"):
         question = gr.Textbox(label="שאלה", placeholder="למשל: כמה הוצאנו על תוכנה ברבעון?")
         ask_btn = gr.Button("שאלה", variant="primary")

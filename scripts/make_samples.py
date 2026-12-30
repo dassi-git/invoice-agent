@@ -10,6 +10,7 @@ import json
 import math
 import random
 import sys
+from datetime import date
 from pathlib import Path
 from statistics import median
 
@@ -24,6 +25,7 @@ from reportlab.pdfgen import canvas
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from config import VAT_RATE  # noqa: E402
+from invoice_agent.validate import allocation_threshold  # noqa: E402
 
 OUT = ROOT / "samples"
 FONT = "C:/Windows/Fonts/arial.ttf"
@@ -75,6 +77,7 @@ def build_invoice(rng: random.Random, n: int, supplier, month) -> dict:
         "vat_amount": vat,
         "total": r2(subtotal + vat),
         "currency": "ILS",
+        "allocation_number": None,
         "category": category,
         "_planted_issue": None,
     }
@@ -93,6 +96,8 @@ def draw_pdf(inv: dict, path: Path) -> None:
     c.setFont("Arial", 11)
     y, m, d = inv["invoice_date"].split("-")
     c.drawRightString(right, h - 140, heb(f"תאריך: {d}/{m}/{y}"))
+    if inv.get("allocation_number"):
+        c.drawRightString(right, h - 156, heb(f"מספר הקצאה: {inv['allocation_number']}"))
 
     # טבלת פריטים: מימין לשמאל - תיאור, כמות, מחיר ליחידה, סה"כ
     cols = [right, right - 260, right - 330, right - 430]
@@ -170,6 +175,17 @@ def main() -> None:
     outlier["vat_amount"] = r2(outlier["subtotal"] * VAT_RATE)
     outlier["total"] = r2(outlier["subtotal"] + outlier["vat_amount"])
     outlier["_planted_issue"] = "amount_outlier"
+
+    # חשבוניות ישראל: חשבונית מס מעל הסף מקבלת מספר הקצאה. זרע נפרד, כדי לא לשנות את שאר המספרים.
+    alloc_rng = random.Random(874)
+    for inv in invoices:
+        threshold = allocation_threshold(date.fromisoformat(inv["invoice_date"]))
+        if threshold is not None and inv["subtotal"] > threshold:
+            inv["allocation_number"] = str(alloc_rng.randint(100_000_000, 999_999_999))
+    # ובכוונה: חשבונית שכירות של דצמבר בלי מספר הקצאה, אף שהיא מעל הסף
+    missing = next(x for x in invoices if x["category"] == "שכירות" and x["invoice_date"].startswith("2026-12"))
+    missing["allocation_number"] = None
+    missing["_planted_issue"] = "missing_allocation_number"
 
     # שתי כפולות: אותה חשבונית בדיוק, נשלחה פעמיים (פעם PDF ופעם צילום)
     for src in (invoices[4], invoices[22]):

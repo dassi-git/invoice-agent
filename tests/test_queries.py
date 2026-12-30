@@ -119,3 +119,20 @@ def test_manual_approval_survives_rerun_but_not_changed_data(con):
     changed = invoices[file].model_copy(update={"total": invoices[file].total + 1})
     db.save(con, file, changed, issues[file])           # הנתונים השתנו: חוזרת לבדיקה
     assert con.execute("SELECT status FROM invoices WHERE file=?", (file,)).fetchone()[0] == "needs_review"
+
+
+def test_old_database_gets_the_new_column(tmp_path):
+    path = tmp_path / "old.db"
+    old = sqlite3.connect(path)
+    old.execute("CREATE TABLE invoices (file TEXT PRIMARY KEY, supplier_name TEXT, supplier_vat_id TEXT, "
+                "invoice_number TEXT, invoice_date TEXT, document_type TEXT, category TEXT, subtotal REAL, "
+                "vat_amount REAL, total REAL, currency TEXT, line_items TEXT, status TEXT)")
+    old.execute("INSERT INTO invoices VALUES ('a.pdf','x','1','2','2026-01-01','קבלה','אחר',1,0,1,'ILS','[]','ok')")
+    old.commit(); old.close()
+    con = db.connect(path)
+    assert con.execute("SELECT file, allocation_number FROM invoices").fetchall() == [("a.pdf", None)]
+
+
+def test_invoice_round_trips_through_the_database(con):
+    e = next(e for e in EXPECTED if e["allocation_number"])
+    assert db.load(con, e["file"]) == to_invoice(e)

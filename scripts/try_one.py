@@ -22,6 +22,10 @@ def same(a, b) -> bool:
 
 def compare(got: dict, want: dict) -> list[tuple[str, object, object, bool]]:
     rows = [(f, got[f], want[f], same(got[f], want[f])) for f in FIELDS]
+    # מספר הקצאה נספר רק כשיש אחד באחד הצדדים: null מול null בחשבונית קטנה לא מוסיף "הצלחה" למדד
+    alloc = (got.get("allocation_number"), want.get("allocation_number"))
+    if any(alloc):
+        rows.append(("allocation_number", *alloc, same(*(a or "" for a in alloc))))
     rows.append(("line_items (count)", len(got["line_items"]), len(want["line_items"]),
                  len(got["line_items"]) == len(want["line_items"])))
     # אם מספר השורות שונה, משווים רק את המשותפות (ההפרש כבר נספר בשורה הקודמת)

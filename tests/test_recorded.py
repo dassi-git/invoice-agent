@@ -44,3 +44,11 @@ def test_extraction_accuracy(result):
     rows = [r for name, inv in result.invoices.items() for r in compare(inv.model_dump(), EXPECTED[name])]
     accuracy = sum(r[3] for r in rows) / len(rows)
     assert accuracy >= MIN_ACCURACY, f"{accuracy:.1%}"
+
+
+def test_bank_reconciliation_on_real_output(result):
+    from invoice_agent.reconcile import read_statement, reconcile
+    planted = json.loads((ROOT / "samples/bank_expected.json").read_text(encoding="utf-8"))
+    r = reconcile(result.invoices, read_statement(ROOT / "samples/bank_statement.csv"))
+    assert r.unpaid == planted["unpaid"] and [f for _, f in r.double_paid] == planted["double_paid"]
+    assert [l.reference for l in r.unknown] == planted["unknown_payments"]

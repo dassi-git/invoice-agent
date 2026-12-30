@@ -45,7 +45,7 @@ def invoice(name, vat_id, number, day, doc_type, category, items, currency="ILS"
     return {"file": None, "supplier_name": name, "supplier_vat_id": vat_id, "invoice_number": number,
             "invoice_date": day, "document_type": doc_type, "line_items": lines, "subtotal": subtotal,
             "vat_amount": vat_amount, "total": r2(subtotal + vat_amount), "currency": currency,
-            "category": category, "_planted_issue": None}
+            "allocation_number": None, "category": category, "_planted_issue": None}
 
 
 # ---------- 1. שני עמודים ----------

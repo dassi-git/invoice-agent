@@ -1,26 +1,27 @@
 {
   "supplier_name": "נכסי הגבעה בע\"מ",
   "supplier_vat_id": "513377903",
-  "invoice_number": "72769",
-  "invoice_date": "2026-10-26",
+  "invoice_number": "75163",
+  "invoice_date": "2026-11-26",
   "document_type": "חשבונית מס/קבלה",
   "line_items": [
     {
       "description": "דמי ניהול",
       "quantity": 1.0,
-      "unit_price": 484.62,
-      "total": 484.62
+      "unit_price": 498.49,
+      "total": 498.49
     },
     {
       "description": "שכירות משרד, חודש",
       "quantity": 1.0,
-      "unit_price": 6690.92,
-      "total": 6690.92
+      "unit_price": 6456.65,
+      "total": 6456.65
     }
   ],
-  "subtotal": 7175.54,
-  "vat_amount": 1291.6,
-  "total": 8467.14,
+  "subtotal": 6955.14,
+  "vat_amount": 1251.93,
+  "total": 8207.07,
   "currency": "ILS",
+  "allocation_number": "479971229",
   "category": "שכירות"
 }

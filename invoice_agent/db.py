@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS invoices (
     invoice_date TEXT, document_type TEXT, category TEXT,
     subtotal REAL, vat_amount REAL, total REAL, currency TEXT,
     line_items TEXT,              -- JSON
-    status TEXT                   -- ok / needs_review / approved
+    status TEXT,                  -- ok / needs_review / approved
+    allocation_number TEXT        -- חשבוניות ישראל
 );
 CREATE TABLE IF NOT EXISTS issues (
     file TEXT REFERENCES invoices(file),
@@ -30,10 +31,18 @@ CREATE TABLE IF NOT EXISTS reviews (
 """
 
 
+COLUMNS = ["file", "supplier_name", "supplier_vat_id", "invoice_number", "invoice_date", "document_type",
+           "category", "subtotal", "vat_amount", "total", "currency", "line_items", "status", "allocation_number"]
+
+
 def connect(path: Path) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(path)
     con.executescript(SCHEMA)
+    # מסד שנוצר לפני שנוסף מספר ההקצאה: מוסיפים את העמודה ולא מוחקים נתונים
+    existing = {r[1] for r in con.execute("PRAGMA table_info(invoices)")}
+    if "allocation_number" not in existing:
+        con.execute("ALTER TABLE invoices ADD COLUMN allocation_number TEXT")
     return con
 
 
@@ -51,10 +60,11 @@ def save(con: sqlite3.Connection, file: str, inv: Invoice, issues: list[Issue]) 
     with con:
         con.execute("DELETE FROM issues WHERE file = ?", (file,))
         con.execute(
-            "INSERT OR REPLACE INTO invoices VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            f"INSERT OR REPLACE INTO invoices ({', '.join(COLUMNS)}) VALUES ({', '.join('?' * len(COLUMNS))})",
             (file, inv.supplier_name, inv.supplier_vat_id, inv.invoice_number, inv.invoice_date,
              inv.document_type, inv.category, inv.subtotal, inv.vat_amount, inv.total, inv.currency,
-             json.dumps([l.model_dump() for l in inv.line_items], ensure_ascii=False), status))
+             json.dumps([l.model_dump() for l in inv.line_items], ensure_ascii=False), status,
+             inv.allocation_number))
         con.executemany("INSERT INTO issues VALUES (?,?,?)", [(file, i.code, i.message) for i in issues])
 
 
@@ -65,17 +75,25 @@ def pending(con: sqlite3.Connection) -> list[tuple[str, str]]:
     return [(f, f"{supplier} · {number} ({f})") for f, supplier, number in rows]
 
 
+def load(con: sqlite3.Connection, file: str) -> Invoice:
+    row = con.execute(f"SELECT {', '.join(COLUMNS)} FROM invoices WHERE file = ?", (file,)).fetchone()
+    if row is None:
+        raise ValueError(f"אין חשבונית בשם {file}")
+    data = dict(zip(COLUMNS, row, strict=True))
+    data["line_items"] = json.loads(data["line_items"])
+    return Invoice.model_validate({k: v for k, v in data.items() if k not in ("file", "status")})
+
+
 def approve(con: sqlite3.Connection, file: str, note: str) -> None:
     """מי שבודקת אישרה שהחשבונית בסדר (למשל: הספק הוציא חשבונית מתקנת). ההערה חובה, לתיעוד."""
     if not note.strip():
         raise ValueError("צריך לכתוב למה החשבונית אושרה")
-    row = con.execute("SELECT * FROM invoices WHERE file = ?", (file,)).fetchone()
-    if row is None:
-        raise ValueError(f"אין חשבונית בשם {file}")
-    inv = Invoice(supplier_name=row[1], supplier_vat_id=row[2], invoice_number=row[3], invoice_date=row[4],
-                  document_type=row[5], category=row[6], subtotal=row[7], vat_amount=row[8], total=row[9],
-                  currency=row[10], line_items=json.loads(row[11]))
+    inv = load(con, file)
     with con:
         con.execute("INSERT OR REPLACE INTO reviews VALUES (?,?,?,?)",
                     (file, fingerprint(inv), note.strip(), datetime.now().isoformat(timespec="seconds")))
         con.execute("UPDATE invoices SET status = 'approved' WHERE file = ?", (file,))
+
+
+def load_all(con: sqlite3.Connection) -> dict[str, Invoice]:
+    return {f: load(con, f) for (f,) in con.execute("SELECT file FROM invoices ORDER BY file")}

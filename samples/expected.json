@@ -24,6 +24,7 @@
     "vat_amount": 47.33,
     "total": 310.3,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "נסיעות",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -47,6 +48,7 @@
     "vat_amount": 31.16,
     "total": 204.29,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -70,6 +72,7 @@
     "vat_amount": 103.72,
     "total": 679.93,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -99,6 +102,7 @@
     "vat_amount": 1446.43,
     "total": 9482.14,
     "currency": "ILS",
+    "allocation_number": "657663916",
     "category": "שכירות",
     "_planted_issue": null,
     "_file_kind": "png"
@@ -122,6 +126,7 @@
     "vat_amount": 55.27,
     "total": 362.32,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -145,6 +150,7 @@
     "vat_amount": 42.37,
     "total": 277.75,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -174,6 +180,7 @@
     "vat_amount": 1291.6,
     "total": 8467.14,
     "currency": "ILS",
+    "allocation_number": "281214934",
     "category": "שכירות",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -197,6 +204,7 @@
     "vat_amount": 35.71,
     "total": 334.12,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": "math_mismatch",
     "_file_kind": "pdf"
@@ -226,6 +234,7 @@
     "vat_amount": 1251.93,
     "total": 8207.07,
     "currency": "ILS",
+    "allocation_number": "479971229",
     "category": "שכירות",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -255,6 +264,7 @@
     "vat_amount": 54.35,
     "total": 356.31,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "נסיעות",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -284,6 +294,7 @@
     "vat_amount": 100.78,
     "total": 660.66,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": null,
     "_file_kind": "photo"
@@ -307,6 +318,7 @@
     "vat_amount": 74.86,
     "total": 490.73,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "תוכנה",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -330,6 +342,7 @@
     "vat_amount": 79.02,
     "total": 543.83,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "תוכנה",
     "_planted_issue": "wrong_vat_rate",
     "_file_kind": "pdf"
@@ -365,6 +378,7 @@
     "vat_amount": 243.05,
     "total": 1593.31,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -394,6 +408,7 @@
     "vat_amount": 124.45,
     "total": 815.83,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -417,6 +432,7 @@
     "vat_amount": 150.48,
     "total": 986.46,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "png"
@@ -440,6 +456,7 @@
     "vat_amount": 16.43,
     "total": 107.71,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "תוכנה",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -475,6 +492,7 @@
     "vat_amount": 139.5,
     "total": 914.52,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -498,6 +516,7 @@
     "vat_amount": 20.0,
     "total": 131.1,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "תוכנה",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -521,6 +540,7 @@
     "vat_amount": 1149.03,
     "total": 7532.55,
     "currency": "ILS",
+    "allocation_number": "492290704",
     "category": "תוכנה",
     "_planted_issue": "amount_outlier",
     "_file_kind": "pdf"
@@ -550,6 +570,7 @@
     "vat_amount": 125.89,
     "total": 825.29,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -579,6 +600,7 @@
     "vat_amount": 174.04,
     "total": 1140.92,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "תוכנה",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -602,6 +624,7 @@
     "vat_amount": 66.69,
     "total": 437.17,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -631,6 +654,7 @@
     "vat_amount": 78.18,
     "total": 512.52,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "נסיעות",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -660,6 +684,7 @@
     "vat_amount": 111.19,
     "total": 728.89,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "תוכנה",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -695,6 +720,7 @@
     "vat_amount": 81.45,
     "total": 533.94,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -724,8 +750,9 @@
     "vat_amount": 1186.79,
     "total": 7780.08,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "שכירות",
-    "_planted_issue": null,
+    "_planted_issue": "missing_allocation_number",
     "_file_kind": "png"
   },
   {
@@ -753,6 +780,7 @@
     "vat_amount": 116.23,
     "total": 761.96,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": null,
     "_file_kind": "pdf"
@@ -776,6 +804,7 @@
     "vat_amount": 55.27,
     "total": 362.32,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": "duplicate",
     "_file_kind": "pdf"
@@ -799,6 +828,7 @@
     "vat_amount": 66.69,
     "total": 437.17,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": "duplicate",
     "_file_kind": "photo"
@@ -960,6 +990,7 @@
     "vat_amount": 351.32,
     "total": 2303.12,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "pdf_2_pages"
@@ -995,6 +1026,7 @@
     "vat_amount": 0.0,
     "total": 145.0,
     "currency": "USD",
+    "allocation_number": null,
     "category": "תוכנה",
     "_planted_issue": null,
     "_file_kind": "pdf_english_usd"
@@ -1024,6 +1056,7 @@
     "vat_amount": 0.0,
     "total": 220.0,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "ספקים",
     "_planted_issue": null,
     "_file_kind": "pdf_receipt_exempt"
@@ -1059,6 +1092,7 @@
     "vat_amount": 37.8,
     "total": 247.8,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": null,
     "_file_kind": "bad_scan"
@@ -1088,6 +1122,7 @@
     "vat_amount": 45.0,
     "total": 295.0,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "נסיעות",
     "_planted_issue": null,
     "_file_kind": "dim_photo"
@@ -1117,6 +1152,7 @@
     "vat_amount": 98.1,
     "total": 643.1,
     "currency": "ILS",
+    "allocation_number": null,
     "category": "משרד",
     "_planted_issue": "invalid_vat_id",
     "_file_kind": "pdf_invalid_vat_id"

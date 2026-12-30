@@ -1,0 +1,17 @@
+{
+  "unpaid": [
+    "inv_18.pdf"
+  ],
+  "double_paid": [
+    "inv_05.pdf"
+  ],
+  "unknown_payments": [
+    "216711"
+  ],
+  "foreign": [
+    "inv_32.pdf"
+  ],
+  "paid_otherwise": [
+    "inv_33.pdf"
+  ]
+}
